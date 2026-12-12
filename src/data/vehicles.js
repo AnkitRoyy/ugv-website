@@ -43,13 +43,16 @@ export const BOTS = [
     platform: 'UAV',
     focus: 'Perception · sensing',
     image: valkyrieImage,
-    d: 'Valkyrie is a manually operated UAV with temperature, humidity and gas sensors, FPV and imaging cameras. Telemetry sends sensor readings to a ground station for live monitoring and later review.',
+    d: 'Valkyrie is an S500 composite UAV equipped for environmental monitoring, depth estimation and photogrammetry. Its payload combines environmental sensors, 64MP Arducam and FPV imaging, with GNSS positioning, IMU fusion and manual FPV control.',
     s: [
-      'Platform - Manually operated UAV',
-      'Environmental sensors - Temperature · humidity · gas',
-      'Vision - FPV navigation camera · imaging camera',
-      'Telemetry - Live sensor data to ground station',
-      'Planned work - sensor calibration · telemetry logging'
+      'Competition - ISDC 2026',
+      'Frame - S500 composite',
+      'Sensors - SHT45 · BME688 · Optical dust · GPS-IMU',
+      'Imaging - 64MP Arducam · FPV camera',
+      'Navigation - GNSS positioning · IMU fusion · Manual FPV control',
+      'Perception - Environmental monitoring · Depth estimation · Photogrammetry',
+      'Software - Pixhawk · Raspberry Pi 4 · MAVLink · MAVProxy',
+      'Communication - 433MHz SiK telemetry · 5.8GHz FPV'
     ]
   },
   {
