@@ -25,7 +25,6 @@ import Isdc from './components/pages/Isdc';
 import Igvc from './components/pages/Igvc';
 import Achievements from './components/pages/Achievements';
 import Research from './components/pages/Research';
-import ResearchArticles from './components/pages/ResearchArticles';
 import Sponsors from './components/pages/Sponsors';
 import Visuals from './components/pages/Visuals';
 import Blogs from './components/pages/Blogs';
@@ -60,7 +59,6 @@ export default function App() {
         <Visuals />
         <Blogs />
         <Contact />
-        <ResearchArticles />
         <BlogPosts />
       </main>
       <TeamPage />

@@ -2,7 +2,6 @@
 import { glide, scrollToTop } from '../lib/motion';
 import { card, tilt } from '../lib/cards';
 import { DEPTS } from '../data/people';
-import { RS } from '../data/research';
 import { BLOGS as blogIndex } from '../data/blogs';
 import { TMAP as TM, previewDept, cancelDeptSwitch } from './teams';
 import { showBot, disposeBotModel } from './fleet';
@@ -20,16 +19,20 @@ export function route(){const tk=document.getElementById('tk'),tt=document.getEl
   const wasInMode=document.body.classList.contains('t')||document.body.classList.contains('b')||document.body.classList.contains('pg');
   document.body.classList.remove('t','b','pg');
   document.querySelectorAll('.site-page.active').forEach(x=>x.classList.remove('active'));
-  const pm=raw.match(/^papers\/([\w-]+)$/);
   const bl=raw.match(/^blogs\/([\w-]+)$/);
-const soloId=SOLO.includes(raw)?raw:(isdcYear?'isdc':(pm&&RS.some(r=>r.id===pm[1])?'rs-'+pm[1]:(bl&&blogIndex.some(b=>b.slug===bl[1])?'blog-'+bl[1]:'')));
+const soloId=SOLO.includes(raw)?raw:(isdcYear?'isdc':(bl&&blogIndex.some(b=>b.slug===bl[1])?'blog-'+bl[1]:''));
   const soloEl=soloId&&document.getElementById(soloId);
   if(soloEl){
     const sameSolo=activeSolo===soloEl;
     soloEl.classList.add('active');
     document.body.classList.add('pg');
+<<<<<<< HEAD
     document.body.dataset.pg=pm?'papers':bl?'blogs':raw;
     if(!sameSolo||wasInMode){
+=======
+    document.body.dataset.pg=bl?'blogs':raw;
+    if(!sameSolo){
+>>>>>>> b25bbe8e953e65a6d45cf146b6fc456ba74b9bf4
       scrollToTop();
     }
   }else if(bm){
