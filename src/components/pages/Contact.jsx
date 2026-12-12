@@ -12,7 +12,7 @@ export default function Contact() {
         <div className="contact-panel">
           <h3>Contact the team</h3>
           <div className="contact-line"><span className="mono">Email</span><strong><a href="mailto:ugv@dtu.ac.in">ugv@dtu.ac.in</a></strong></div>
-          <div className="contact-line"><span className="mono">Phone</span><strong><a href="tel:+917042011047">+91 70420 11047</a></strong></div>
+          <div className="contact-line"><span className="mono">Phone</span><strong><a href="tel:+919993400267">+91 99934 00267</a></strong></div>
           <div className="contact-line"><span className="mono">Instagram</span><strong><a href="https://www.instagram.com/ugvdtu/" target="_blank" rel="noopener noreferrer">@ugvdtu ↗</a></strong></div>
         </div>
         <div className="contact-panel">
