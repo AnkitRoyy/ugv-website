@@ -1,22 +1,38 @@
 import { useState } from "react";
 
-const CONTACT_EMAIL = "ugvdtu@dtu.ac.in";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mregwqjz";
 
 export default function ContactForm() {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const subject = formData.get("subject");
-    const message = formData.get("message");
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const form = event.currentTarget;
+    setStatus("sending");
+    setErrorMsg("");
 
-    setStatus("Opening your email app. Review the message and send it to complete delivery.");
-    window.location.href = mailto;
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
+
+      if (response.ok) {
+        setStatus("sent");
+        form.reset();
+        return;
+      }
+
+      const data = await response.json().catch(() => null);
+      const message = data?.errors?.map((err) => err.message).join(", ");
+      setErrorMsg(message || "Could not send message. Please try again.");
+      setStatus("error");
+    } catch (error) {
+      setErrorMsg("Network error. Please check your connection and try again.");
+      setStatus("error");
+    }
   }
 
   return (
@@ -25,7 +41,8 @@ export default function ContactForm() {
         <h3>Send the team a message</h3>
         <p>Share a few details and we’ll be in touch.</p>
       </div>
-      <form className="contact-form" onSubmit={handleSubmit}>
+      <form className="contact-form" action={FORMSPREE_ENDPOINT} method="POST" onSubmit={handleSubmit}>
+        <input type="text" name="_gotcha" tabIndex="-1" autoComplete="off" style={{ display: "none" }} aria-hidden="true" />
         <label>
           <span>Name</span>
           <input name="name" type="text" autoComplete="name" placeholder="Your name" required />
@@ -43,9 +60,12 @@ export default function ContactForm() {
           <textarea name="message" rows="5" placeholder="Write your message..." required />
         </label>
         <div className="contact-form-actions contact-form-wide">
-          <button className="btn p" type="submit">Send message <span aria-hidden="true">↗</span></button>
+          <button className="btn p" type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "Sending..." : <>Send message <span aria-hidden="true">↗</span></>}
+          </button>
           <p className="contact-form-note" role="status" aria-live="polite">
-            {status || "Your email app will open with the message ready to send."}
+            {status === "sent" && "Thanks - your message has been sent."}
+            {status === "error" && errorMsg}
           </p>
         </div>
       </form>
