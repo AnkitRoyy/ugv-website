@@ -69,24 +69,24 @@ function buildModel(getMask,N,NS){
  for(let k=0;k<total;k++){const s=perm[k];P2[k*3]=pos[s*3];P2[k*3+1]=pos[s*3+1];P2[k*3+2]=pos[s*3+2];N2[k*3]=nrm[s*3];N2[k*3+1]=nrm[s*3+1];N2[k*3+2]=nrm[s*3+2];T2[k]=typ[s];E2[k]=edg[s];I2[k]=eid[s]}
  return{N:total,pos:P2,nrm:N2,typ:T2,edg:E2,eid:I2,eyeC}}
 
-const KS=9.5,DAMP=3.7,CR=.95,KR=1.2,KW=2.6,KN=26,KB=5.2,DUR=1.55,MAXOFF=5;
+const KS=9.5,DAMP=3.7,CR=.95,KR=1.2,KW=2.6,KN=26,KB=5.2,DUR=1.15,MAXOFF=5,FORM_DONE=2.2;
 const ease=a=>a*a*a*(a*(a*6-15)+10);
 function makeSystem(M){
  const N=M.N,HM=M.pos,CLD=new Float32Array(N*3),O=new Float32Array(N*3),Vv=new Float32Array(N*3),Ps=new Float32Array(N*3),DD=new Float32Array(N),RN=new Float32Array(N),R2=new Float32Array(N),DL=new Float32Array(N),SW=new Float32Array(N),rnd=rngf(5),eC=M.eyeC;
- for(let i=0;i<N;i++){RN[i]=rnd();R2[i]=rnd();DL[i]=1.05*cl((HM[i*3+1]+2.1)/4.4,0,1)+.3*rnd();SW[i]=2.2+rnd()*1.4;const a=rnd()*TAU,rr=.9+Math.sqrt(rnd())*3.5;CLD[i*3]=Math.cos(a)*rr;CLD[i*3+1]=FLOOR+.02+rnd()*.06;CLD[i*3+2]=Math.sin(a)*rr}
+ for(let i=0;i<N;i++){RN[i]=rnd();R2[i]=rnd();DL[i]=.68*cl((HM[i*3+1]+2.1)/4.4,0,1)+.2*rnd();SW[i]=2.2+rnd()*1.4;const a=rnd()*TAU,rr=.9+Math.sqrt(rnd())*3.5;CLD[i*3]=Math.cos(a)*rr;CLD[i*3+1]=FLOOR+.02+rnd()*.06;CLD[i*3+2]=Math.sin(a)*rr}
  let NA=N;
  function burst(cx,cy,cz,s){for(let i=0;i<NA;i++){const i3=i*3,dx=Ps[i3]-cx,dy=Ps[i3+1]-cy,dz=Ps[i3+2]-cz,d=Math.sqrt(dx*dx+dy*dy+dz*dz)+.05,f=s*(.5+RN[i])/d;Vv[i3]+=dx*f+(rnd()-.5)*2;Vv[i3+1]+=dy*f+(rnd()-.5)*2;Vv[i3+2]+=dz*f+(rnd()-.5)*2}}
  function rayDisturb(ox,oy,oz,dxr,dyr,dzr,t){const k=.08;for(let i=0;i<NA;i++){const i3=i*3,rn=RN[i],px=Ps[i3],py=Ps[i3+1],pz=Ps[i3+2],rx=px-ox,ry=py-oy,rz=pz-oz,proj=rx*dxr+ry*dyr+rz*dzr,dx=rx-proj*dxr,dy=ry-proj*dyr,dz=rz-proj*dzr,d2=dx*dx+dy*dy+dz*dz,warp=.42*Math.sin(py*3.1-px*2.3+t*1.4)+.24*Math.cos(px*5.7+py*4.3-t*1.9),rEff=CR*(.58+warp+.35*rn);
   if(rEff>.15&&d2<rEff*rEff){const d=Math.sqrt(d2)+1e-4,w=1-d/rEff,w2=w*w,push=KR*w2/d,nx=Math.sin(py*3.4+t*2.2+rn*.4)*Math.cos(pz*2.9-t*1.5)+.55*Math.sin(px*7.3-py*5.1-t*2.9),ny=Math.sin(pz*3.6+t*2.4+rn*.4)*Math.cos(px*2.8+t*1.3)+.55*Math.cos(py*6.9+pz*4.8+t*2.6),nz=Math.sin(px*3.2-t*2.0+rn*.4)*Math.cos(py*3.1+t*1.7)+.55*Math.sin(pz*6.5-px*4.4-t*2.4);
    Vv[i3]+=(dx*push+nx*KN*1.5*w2)*k;Vv[i3+1]+=(dy*push+ny*KN*1.5*w2+KB*1.6*w2)*k;Vv[i3+2]+=(dz*push+nz*KN*1.5*w2)*k}}}
  function step(dt,t,st){
-  const bob=Math.sin(t*.8)*.04,R2c=CR*CR,dm=Math.exp(-DAMP*dt),pl=st.pulses,np=pl.length,form=st.form,dis=st.dis,hasWave=form<3.0||dis>.0005,hasForce=st.active||np>0;let disp=0;
+  const bob=Math.sin(t*.8)*.04,R2c=CR*CR,dm=Math.exp(-DAMP*dt),pl=st.pulses,np=pl.length,form=st.form,dis=st.dis,hasWave=form<FORM_DONE||dis>.0005,hasForce=st.active||np>0;let disp=0;
   for(let i=0;i<NA;i++){const i3=i*3,rn=RN[i];
    let hx=HM[i3],hy=HM[i3+1]+(M.typ[i]===5?0:bob),hz=HM[i3+2];
    const e=M.eid[i];if(e>=0){const c=eC[e];hy=c[1]+bob+(HM[i3+1]-c[1])*st.blink+st.lookY;hx+=st.lookX}
    let bx=hx,by=hy,bz=hz;
    if(hasWave){const a=cl((form-DL[i])/DUR,0,1),w0=1-ease(a),wd=smooth(R2[i]*.6,R2[i]*.6+.4,dis),W=w0>wd?w0:wd;
-    if(W>.0005){if(w0>=wd){const tSkim=smooth(.72,1.,w0),tClimb=smooth(0.,.96,w0),swl=Math.sin(tClimb*PI)*.16;
+    if(W>.0005){if(w0>=wd){const tSkim=smooth(.86,1.,w0),tClimb=smooth(0.,.99,w0),swl=Math.sin(tClimb*PI)*.16;
       bx=hx+(CLD[i3]-hx)*tSkim+Math.sin(tClimb*5.+rn*12.)*swl;
       bz=hz+(CLD[i3+2]-hz)*tSkim+Math.cos(tClimb*4.5+rn*15.)*swl;
       by=FLOOR+.02+(hy-FLOOR-.02)*(1-tClimb)}
@@ -208,7 +208,7 @@ applyTheme();new MutationObserver(applyTheme).observe(document.documentElement,{
 const st={cx:0,cy:0,cz:0,ox:0,oy:0,oz:10,dx:0,dy:0,dz:-1,vx:0,vy:0,vz:0,active:false,dis:0,form:calm?9:0,blink:1,lookX:0,lookY:0,pulses:[]};
 const flags={scan:false,dissolve:false,shell:true};
 const V=new T.Vector3(),V2=new T.Vector3(),tgt=new T.Vector3(0,-.15,0),plane=new T.Plane(),rc=new T.Raycaster(),ndc=new T.Vector2(),cur=new T.Vector3(),curRaw=new T.Vector3(),curPrev=new T.Vector3();
-const ptr={x:0,y:0,in:false,touch:false},FORM_DONE=3.0,YAW0=.26,THETA=.50;
+const ptr={x:0,y:0,in:false,touch:false},YAW0=.26,THETA=.50;
 let yaw=YAW0,pit=.14,yawP=0,pitP=0,vy=0,idle=0,rad=12.8,fit=1,t=0,W=1,H=1,drag=null,down=null,last=0,vis=true,raf=0,hudT=0,fps=60,blinkT=2.5,blinkPh=-1,pulseN=0,disT=0,haveCur=false,fade=0,waveT=-1,lvl=0,qT=0,qN=0,dispFrac=0,builtOnce=calm,rcHits=[];
 const ctl=[...root.querySelectorAll('.ugv-ctl button')];
 const sync=()=>ctl.forEach(b=>{const m=b.dataset.m;if(m in flags){b.classList.toggle('on',flags[m]);b.setAttribute('aria-pressed',flags[m])}});sync();
@@ -249,8 +249,8 @@ placeCamera();try{R.compile(S,C)}catch(e){}U.uFade.value=0;sys.step(.016,0,st);R
 function frame(ms){raf=0;if(!vis)return;
  const raw=last?(ms-last)/1000:.016,dt=Math.min(.033,raw||.016);last=ms;t+=dt;idle+=dt;fps+=(1/Math.max(raw,.001)-fps)*.05;U.uTime.value=t;
 
- const go=calm||(hero&&hero.classList.contains('go'));if(go){if(st.form<9)st.form+=dt*.72;fade=Math.min(1,fade+dt*1.2)}U.uFade.value=smooth(0,1,fade);
- U.uBuildY.value=go&&!calm&&st.form<FORM_DONE?FLOOR+smooth(0,2.85,st.form)*4.6:-9;
+ const go=calm||(hero&&hero.classList.contains('go'));if(go){if(st.form<9)st.form+=dt*1.05;fade=Math.min(1,fade+dt*1.8)}U.uFade.value=smooth(0,1,fade);
+ U.uBuildY.value=go&&!calm&&st.form<FORM_DONE?FLOOR+smooth(0,2.08,st.form)*4.6:-9;
  if(go&&!builtOnce&&st.form>=FORM_DONE){builtOnce=true;waveT=0}
  if(waveT>=0){waveT+=dt/1.5;U.uWave.value=FLOOR+waveT*5.2;if(waveT>=1){waveT=-1;U.uWave.value=-9}}
 
