@@ -26,13 +26,8 @@ const soloId=SOLO.includes(raw)?raw:(isdcYear?'isdc':(bl&&blogIndex.some(b=>b.sl
     const sameSolo=activeSolo===soloEl;
     soloEl.classList.add('active');
     document.body.classList.add('pg');
-<<<<<<< HEAD
-    document.body.dataset.pg=pm?'papers':bl?'blogs':raw;
-    if(!sameSolo||wasInMode){
-=======
     document.body.dataset.pg=bl?'blogs':raw;
     if(!sameSolo){
->>>>>>> b25bbe8e953e65a6d45cf146b6fc456ba74b9bf4
       scrollToTop();
     }
   }else if(bm){

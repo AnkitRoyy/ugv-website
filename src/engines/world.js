@@ -85,7 +85,7 @@ const INTRO=(function(){
  const aAt=t=>{const s=TF-.3;if(t<s||t>TS)return 0;const u=clamp((t-s)/(TS-s),0,1);return 2.4*Math.sin(Math.PI*u)*(1-u*.4)};
  const tP=new T.Vector3(),tT=new T.Vector3(),tR=new T.Vector3(),tW=new T.Vector3(),camI=new T.Vector3(),lkc=new T.Vector3(),lkB=new T.Vector3(),tgt=new T.Vector3();
  const bgc=[.024,.027,.04],dsc=[.42,.47,.58];
- const tele=document.getElementById('introTele'),sk=document.getElementById('skipIntro');
+ const sk=document.getElementById('skipIntro');
  if(sk)sk.onclick=()=>{o.skip=true};
  addEventListener('keydown',e=>{if(o.on&&e.key==='Escape')o.skip=true});addEventListener('scroll',()=>{if(o.on&&scrollY>80)o.skip=true},{passive:true});
  let t0=null,n=0,pT=0,pPsi=Math.PI,prevB=B0,revealed=false;
@@ -116,7 +116,6 @@ const INTRO=(function(){
   const B=ez(clamp((t-3)/2.1,0,1));
   cam.position.copy(camI).lerp(cp,B);lkB.copy(lkc).lerp(lk,B);cam.lookAt(lkB);
   cam.fov=48+7*env;cam.updateProjectionMatrix();
-  if(tele)tele.textContent='SPD '+String(Math.round(Math.abs(vb)*3.2)).padStart(3,'0')+' KM/H · YAW '+String(Math.round(Math.abs(psi*57.3)%360)).padStart(3,'0')+'° · TRACTION '+(drift?'OFF':'ON');
   if(!revealed&&t>=TR){revealed=true;root.classList.remove('intro');window.__startBrand&&__startBrand()}
   if(t>=TE){o.on=false;iv.visible=false;dust.visible=false;rv.visible=true;rings.forEach(r=>r.visible=true);cam.fov=48;cam.updateProjectionMatrix();unlock();window.__startBrand&&__startBrand()}
  };

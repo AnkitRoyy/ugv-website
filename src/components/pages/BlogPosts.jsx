@@ -95,7 +95,7 @@ function Article({ post, prev, next }) {
         <div className="bp-meta mono"><span className="bp-chip">{post.category}</span><span>{post.date}</span><span>{post.read} min read</span></div>
         <h1>{post.title}</h1>
         <p className="bp-lede">{post.excerpt}</p>
-        <div className="bp-by"><span className="bp-av mono">UD</span><span>By {post.author}</span>
+        <div className="bp-by"><img className="bp-av" src={`${base}/ugv-dtu-logo.svg`} alt="" /><span>By {post.author}</span>
           <button type="button" className="bp-share mono" onClick={share}>{copied ? 'Link copied ✓' : 'Share ↗'}</button></div>
       </header>
       {post.cover && <img className="bp-cover" src={base + post.cover} alt="" />}

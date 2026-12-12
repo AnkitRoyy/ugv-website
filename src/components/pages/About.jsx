@@ -14,7 +14,6 @@ export default function About() {
         <article className="info-tile"><h3>Robotics Systems</h3><p>Mechanical design, electronics, embedded systems, and integration of complex robotics platforms.</p></article>
         <article className="info-tile"><h3>Research</h3><p>Focused on SLAM, AI-based perception, and robust autonomy through experimentation.</p></article>
       </div>
-      <a className="page-cta" href="#/contact">Join or collaborate ↗</a>
     </section>
   );
 }

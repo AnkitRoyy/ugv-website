@@ -55,8 +55,8 @@ const SYSTEMS = {
       },
     ],
   },
-  autonomy: {
-    label: 'Autonomy',
+  software: {
+    label: 'Software',
     title: 'Autonomy & Perception',
     summary: 'Robust perception, path planning, and real-time obstacle avoidance.',
     features: [
@@ -249,7 +249,6 @@ export default function Ugvc() {
           </article>
         </div>
       </section>
-      <a className="page-cta" href="#/contact">Collaborate with us ↗</a>
     </section>
   );
 }
