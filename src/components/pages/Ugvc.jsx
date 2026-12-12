@@ -4,19 +4,19 @@ const SYSTEMS = {
   mechanical: {
     label: 'Mechanical',
     title: 'Mechanical Systems',
-    summary: "Avni's mechanical chassis is built for stability and terrain traversal.",
+    summary: "Avni's Al 6061 sheet metal modular chassis is built for stability and terrain traversal.",
     features: [
       {
-        title: 'Terrain-Optimized Wheel Design',
-        description: 'Custom-engineered beadlock wheels are designed for soft dirt, loose gravel, and steep grades. The assembly secures tire beads mechanically to prevent slippage at low inflation.',
+        title: 'In-House 3D Printed Custom Wheels',
+        description: 'Custom wheels 3D-printed in-house are engineered for soft dirt, loose gravel, and steep grades while integrating cleanly with the drivetrain.',
         points: [
-          'Double beadlock rim profile machined from aircraft-grade aluminum.',
-          'Deep-lug, high-traction rubber tread optimized for loose soil and mud.',
-          'Custom splined steel hub couplers connect directly to heavy-duty gearbox shafts.',
+          'In-house 3D printed custom wheel geometry tailored for off-road grip.',
+          'Deep-lug tread profile optimized for loose soil, gravel, and mud.',
+          'Custom hub interface connects directly to heavy-duty gearbox shafts.',
         ],
       },
       {
-        title: 'Passive Rocker Suspension',
+        title: 'Passive Rocker System',
         description: 'A high-mobility linkage inspired by space rover kinematics adjusts to terrain changes, maintains payload level, and keeps all wheels in contact with the ground.',
         points: [
           'Differential linkage arm balances chassis pitch while climbing.',
@@ -134,10 +134,9 @@ export default function Ugvc() {
             software architecture, and safety systems.
           </p>
           <p>
-            For the 2026 event, UGV-DTU described it as its second ICMTC
-            participation. Team Captain <strong>Vedant Singh</strong> led the
-            team, with flagship rover <strong>Avni</strong> representing UGV-DTU
-            in real-world outdoor competition conditions.
+            2026 marked UGV-DTU’s second ICMTC participation. Team Captain{' '}
+            <strong>Vedant Singh</strong> led the team, with flagship rover{' '}
+            <strong>Avni</strong> competing in outdoor autonomous trials.
           </p>
         </div>
         <div className="ugvc-event-facts" aria-label="Competition details">
@@ -171,7 +170,8 @@ export default function Ugvc() {
             all-terrain layout with an integrated sensing and computing payload.
           </p>
           <p>
-            High-precision sensor rigs, custom suspension kinematics, and a
+            High-precision sensor rigs, an Al 6061 sheet metal modular chassis,
+            a passive rocker system, in-house 3D printed custom wheels, and a
             decentralized ROS 2-based autonomy architecture support complex
             search, rescue, and mapping tasks fully autonomously.
           </p>

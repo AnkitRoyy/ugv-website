@@ -32,6 +32,7 @@ export default function useLenis() {
 
     let removeSnapElements = () => {};
     const updateSnapElements = () => {
+      lenis.resize();
       removeSnapElements();
       const standalonePage = document.body.classList.contains('pg');
       const elements = [...document.querySelectorAll('main > .hero, main > .sec, main > .site-page, main > .project-section')]
@@ -51,11 +52,13 @@ export default function useLenis() {
     };
     updateSnapElements();
     window.addEventListener('hashchange', updateRouteSnapElements);
+    window.addEventListener('routechange', updateRouteSnapElements);
     window.addEventListener('resize', updateRouteSnapElements);
 
     return () => {
       clearTimeout(routeTimer);
       window.removeEventListener('hashchange', updateRouteSnapElements);
+      window.removeEventListener('routechange', updateRouteSnapElements);
       window.removeEventListener('resize', updateRouteSnapElements);
       reducedMotion.removeEventListener('change', updateReducedMotion);
       removeSnapElements();

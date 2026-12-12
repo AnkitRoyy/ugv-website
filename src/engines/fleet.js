@@ -39,6 +39,12 @@ function showBotModel(container,botName,{compact=false}={}){
   container.innerHTML=`<div class="model-status" role="status">Loading ${botName} CAD model…</div>`;
 
   let renderer,controls,frame,resizeObserver,themeObserver,disposed=false,model,rotationPivot,grid,cleanup;
+  const stopWheel=event=>{
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  container.setAttribute('data-lenis-prevent','');
+  container.addEventListener('wheel',stopWheel,{passive:false});
 
   const sourceMaterials=new Set();
   const modelMaterials=new Set();
@@ -66,6 +72,8 @@ function showBotModel(container,botName,{compact=false}={}){
   cleanup=()=>{
     if(disposed)return;
     disposed=true;
+    container.removeEventListener('wheel',stopWheel);
+    container.removeAttribute('data-lenis-prevent');
     cancelAnimationFrame(frame);
     resizeObserver?.disconnect();
     themeObserver?.disconnect();

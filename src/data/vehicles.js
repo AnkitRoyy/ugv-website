@@ -12,16 +12,15 @@ export const BOTS = [
     platform: 'UGV',
     focus: 'Autonomous navigation',
     image: ashwiniImage,
-    d: 'Ashwini is a compact, three-wheeled differential-drive UGV developed for IGVC 2025 AutoNav. Its 3030 aluminium T-slot chassis carries an RPLiDAR A3M1, Intel RealSense D455 and RTK GPS. The published autonomy stack uses ROS Noetic, EKF sensor fusion and move_base; a LoRa wireless emergency stop is listed with a 1 km range.',
+    d: 'Two-wheeled drive skid-steering UGV built for IGVC 2025 AutoNav on a 6063 Al T-slot extrusion chassis. Equipped with RPLiDAR A3M1, Intel RealSense D455, and RTK GPS, running ROS Noetic with EKF sensor fusion, move_base, and a 1 km LoRa wireless e-stop.',
     s: [
       'Competition - IGVC 2025 · AutoNav',
-      'Drive - Three-wheeled differential drive',
-      'Chassis - 3030 aluminium T-slot',
+      'Drive - Two-wheeled drive · skid steering',
+      'Chassis - 6063 Al T-slot extrusion',
       'Sensors - RPLiDAR A3M1 · RealSense D455 · RTK GPS',
       'Software - ROS Noetic · EKF · move_base',
-      'Safety - LoRa wireless e-stop · 1 km listed range',
-      'Top speed - 5 mph listed',
-      'Ramp capability - Up to 16° listed'
+      'Safety - LoRa wireless e-stop · 1 km range',
+      'Top speed - 35 km/h'
     ]
   },
   {
@@ -29,11 +28,13 @@ export const BOTS = [
     platform: 'UGV',
     focus: 'UGVC · autonomy',
     image: avniImage,
-    d: 'Avni is UGV-DTU’s rover for the Unmanned Ground Vehicle Challenge (UGVC). Its published profile lists custom suspension kinematics, a decentralized ROS 2 autonomy architecture, and an integrated sensing and computing payload. Component-level specifications have not been published.',
+    d: 'UGVC rover built on an Al 6061 sheet metal modular chassis with a passive rocker system and in-house 3D printed custom wheels. Runs a decentralized ROS 2 autonomy stack with integrated sensing and onboard compute.',
     s: [
       'Competition - Unmanned Ground Vehicle Challenge',
       'Platform - UGVC rover',
-      'Suspension - Custom kinematics',
+      'Chassis - Al 6061 sheet metal modular',
+      'Suspension - Passive rocker system',
+      'Wheels - In-house 3D printed custom',
       'Software - Decentralized ROS 2 architecture',
       'Payload - Integrated sensing and computing'
     ]
@@ -60,9 +61,10 @@ export const BOTS = [
     platform: 'UGV',
     focus: 'Navigation · sensor fusion',
     image: agniImage,
-    d: 'AGNI (Autonomous Ground-Based Navigation Inspector) is an autonomous ground vehicle designed for unstructured and GPS-denied environments. Its published research describes an inverted-V suspension, adaptive sensor fusion, and a navigation stack combining LiDAR, stereo vision, GPS-IMU and wheel encoders with Dynamic Window Approach obstacle avoidance and YOLO-based object detection.',
+    d: 'AGNI (Autonomous Ground-Based Navigation Inspector) is an autonomous rover built on an Al 6061 sheet metal modular chassis with a custom inverted-V suspension for unstructured, GPS-denied terrain. Combines LiDAR, stereo vision, GPS-IMU, and wheel encoders through adaptive sensor fusion, Dynamic Window Approach obstacle avoidance, and YOLO-based object detection.',
     s: [
       'Platform - Autonomous ground vehicle',
+      'Chassis - Al 6061 sheet metal modular',
       'Operating environment - Unstructured · GPS-denied',
       'Suspension - Custom inverted-V',
       'Sensors - LiDAR · stereo vision · GPS-IMU · wheel encoders',
@@ -76,11 +78,11 @@ export const BOTS = [
     platform: 'UGV',
     focus: 'First autonomous rover',
     image: centaurImage,
-    d: 'Centaur was the team’s first autonomous rover and marked the beginning of UGV-DTU’s ground-robotics work. The available profile describes it as an early step in self-driving robotics and mechanical development; detailed hardware and competition records are not yet published.',
+    d: 'UGV-DTU’s first autonomous rover, built on an Al 6061 sheet metal modular chassis for foundational self-driving and mechanical platform development.',
     s: [
       'Platform - Autonomous ground rover',
-      'Role - UGV-DTU’s first rover',
-      'Design focus - Self-driving robotics · mechanical development'
+      'Chassis - Al 6061 sheet metal modular',
+      'Role - UGV-DTU’s first rover'
     ]
   },
   {
@@ -88,11 +90,11 @@ export const BOTS = [
     platform: 'UGV',
     focus: 'Vision · localization',
     image: airawatImage,
-    d: 'Airawat advanced the team’s vehicle development with a focus on computer vision and localization. Its available profile describes this generation as emphasizing stability and reliability. Specific sensors, drive configuration and competition history have not been published.',
+    d: 'Autonomous ground vehicle built on an Al 6061 sheet metal modular chassis, focused on computer vision, localization, and drivetrain stability.',
     s: [
       'Platform - Ground vehicle',
-      'Focus - Computer vision · localization',
-      'Design priorities - Stability · reliability'
+      'Chassis - Al 6061 sheet metal modular',
+      'Focus - Computer vision · localization'
     ]
   },
   {
@@ -100,12 +102,12 @@ export const BOTS = [
     platform: 'UGV',
     focus: 'Planning · perception · RTK-GPS',
     image: kurmImage,
-    d: 'Kurm continued the team’s ground-vehicle development with refinements to path planning, perception and RTK-GPS precision. The available profile highlights operation across complex terrain; additional performance and hardware specifications have not been published.',
+    d: 'Autonomous ground vehicle built on an Al 6061 sheet metal modular chassis, integrating RTK-GPS localization with path planning and perception for uneven terrain.',
     s: [
       'Platform - Ground vehicle',
+      'Chassis - Al 6061 sheet metal modular',
       'Focus - Path planning · perception',
-      'Localization - RTK-GPS',
-      'Design goal - Complex-terrain operation'
+      'Localization - RTK-GPS'
     ]
   }
 ];

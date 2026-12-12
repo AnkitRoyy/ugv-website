@@ -22,6 +22,18 @@ pc.innerHTML=`<div class="wheel-heads">${heads.map(h=>`<a href="#/${k}">${card(h
   tilt();
 }
 let deptSwitchTimer=null;
+let deptCleanupTimer=null;
+export function cancelDeptSwitch(){
+  if(deptSwitchTimer){
+    clearTimeout(deptSwitchTimer);
+    deptSwitchTimer=null;
+    if(deptCleanupTimer){
+      clearTimeout(deptCleanupTimer);
+      deptCleanupTimer=null;
+    }
+    document.getElementById('dept-transition')?.classList.remove('active');
+  }
+}
 function switchDepartment(k){
   if(!TM[k])return;
   const overlay=document.getElementById('dept-transition');
@@ -30,8 +42,9 @@ function switchDepartment(k){
   void overlay.offsetWidth;
   overlay.classList.add('active');
   clearTimeout(deptSwitchTimer);
-  deptSwitchTimer=setTimeout(()=>{location.hash='#/'+k;},620);
-  setTimeout(()=>overlay.classList.remove('active'),1250);
+  clearTimeout(deptCleanupTimer);
+  deptSwitchTimer=setTimeout(()=>{deptSwitchTimer=null;location.hash='#/'+k;},620);
+  deptCleanupTimer=setTimeout(()=>{deptCleanupTimer=null;overlay.classList.remove('active');},1250);
 }
 export default function teams() {
   if (window.__eng_teams) return;
@@ -56,6 +69,12 @@ export default function teams() {
       e.preventDefault();
       selected=dept;
       previewDept(selected);
+    });
+    el.addEventListener('dblclick',e=>{
+      e.preventDefault();
+      selected=dept;
+      previewDept(selected);
+      switchDepartment(dept);
     });
     el.addEventListener('keydown',e=>{
       const i=order.indexOf(dept);

@@ -11,7 +11,7 @@ export default function Research() {
             <div className="rs-top"><span className="tag">{r.tag}</span><span className="mono">Paper {String(i + 1).padStart(2, '0')}</span></div>
             <h3>{r.title}</h3><p>{r.summary}</p>
             <div className="rs-peek"><div><p>{r.body[0]}</p></div></div>
-            <div className="rs-act"><button type="button" className="rs-more" aria-expanded="false"><span>Quick read</span><i>+</i></button><a className="rs-btn" href={`#/papers/${r.id}`}>Full abstract <i>↗</i></a></div>
+            <div className="rs-act"><button type="button" className="rs-more" aria-expanded="false"><span>Quick read</span><i>+</i></button><a className="rs-btn" href={r.link} target="_blank" rel="noopener noreferrer">Full abstract <i>↗</i></a></div>
           </article>
         ))}
       </div>

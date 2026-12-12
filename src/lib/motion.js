@@ -21,10 +21,11 @@ export function scrollToTop(){
  else scrollTo({top:0,behavior:'instant'});
 }
 export function glide(el,off){
- const y0=lenisInstance?lenisInstance.scroll:scrollY,max=document.documentElement.scrollHeight-innerHeight;
- const y1=Math.max(0,Math.min(max,typeof el==='number'?el:el.getBoundingClientRect().top+y0-(off==null?(el.id==='show'?84:(['about','fleet','achievements','papers','sponsors','visuals','blogs','contact'].includes(el.id)?0:76)):off)));
+ if(lenisInstance)lenisInstance.resize();
+ const y0=lenisInstance?lenisInstance.scroll:window.scrollY,max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+ const y1=Math.max(0,Math.min(max,typeof el==='number'?el:el.getBoundingClientRect().top+window.scrollY-(off==null?(el.id==='show'?84:(['about','fleet','achievements','papers','sponsors','visuals','blogs','contact'].includes(el.id)?0:76)):off)));
  cancelGlide();
- if(CALM||Math.abs(y1-y0)<3){if(lenisInstance)lenisInstance.scrollTo(y1,{immediate:true});else scrollTo({top:y1,behavior:'instant'});return}
+ if(CALM||Math.abs(y1-y0)<3){if(lenisInstance)lenisInstance.scrollTo(y1,{immediate:true,force:true});else scrollTo({top:y1,behavior:'instant'});return}
  const dur=Math.min(1500,Math.max(650,420+Math.abs(y1-y0)*.28)),t0=performance.now(),ev=['wheel','touchstart','keydown','pointerdown'];
  glideState.on=true;
  const stop=()=>{cancelAnimationFrame(gRaf);gRaf=0;glideState.on=false;ev.forEach(n=>removeEventListener(n,stopInput));if(glideCancelInput===stopInput)glideCancelInput=undefined};
@@ -32,7 +33,7 @@ export function glide(el,off){
  glideCancelInput=stopInput;
  ev.forEach(n=>addEventListener(n,stopInput,{passive:true}));
  if(lenisInstance){
-  lenisInstance.scrollTo(y1,{duration:dur/1000,easing:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,onComplete:()=>stop()});
+  lenisInstance.scrollTo(y1,{duration:dur/1000,force:true,easing:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,onComplete:()=>stop()});
   return;
  }
  (function step(now){const k=Math.min(1,(now-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo({top:y0+(y1-y0)*e,behavior:'instant'});if(k<1)gRaf=requestAnimationFrame(step);else stop()})(t0);

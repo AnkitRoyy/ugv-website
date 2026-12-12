@@ -22,6 +22,7 @@ import priyanshuGrewalImg from "../assets/team/priyanshu_grewal.jpeg";
 import saubhagyaJaiswalImg from "../assets/team/saubhagya_jaiswal.jpeg";
 import keshavImg from "../assets/team/keshav.jpeg";
 import mayankAggarwalImg from "../assets/team/mayank_aggarwal.jpeg";
+import akanshKumarImg from "../assets/team/akansh_kumar.jpg";
 
 import mohdShahnawazImg from "../assets/team/mohd_shahnawaz.jpeg";
 import ashishBhattImg from "../assets/team/ashish_bhatt.jpeg";
@@ -259,6 +260,14 @@ export const DEPARTMENTS = {
 
   ]),
   Electrical: sortMembers([
+    {
+      name: "Akansh Kumar",
+      role: "Member",
+      image: akanshKumarImg,
+      github: "https://github.com/akanshcode123-cpu",
+      instagram: "https://www.instagram.com/Rajput.akansh_7797",
+      linkedin: "https://www.linkedin.com/in/akansh-rajput-97811942a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    },
     {
       name: "Unnat Krishna",
       role: "Member",

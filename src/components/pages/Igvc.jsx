@@ -13,7 +13,7 @@ export default function Igvc() {
  <div className="page-grid">
  <article className="achievement"><span className="tag">IGVC · 2023 · USA</span><div><div className="num">03</div><h3>Cyber Challenge</h3><p>Third place at IGVC 2023, Oakland University.</p></div></article>
  <article className="achievement"><span className="tag">IGVC · 2023 · USA</span><div><div className="num">03</div><h3>Group A Design</h3><p>Third place in the Group A Design Competition.</p></div></article>
- <article className="achievement"><span className="tag">IGVC · 2025 · AutoNav</span><div><div className="num">15</div><h3>Top 15 Global Rank</h3><p>Autonav Challenge with ASHWINI, a three-wheeled differential-drive vehicle on ROS Noetic.</p></div></article>
+ <article className="achievement"><span className="tag">IGVC · 2025 · AutoNav</span><div><div className="num">15</div><h3>Top 15 Global Rank</h3><p>Autonav Challenge with ASHWINI, a two-wheeled drive skid-steering vehicle on a 6063 Al T-slot extrusion chassis running ROS Noetic.</p></div></article>
  </div><a className="page-cta" href="#/fleet">See our vehicles ↗</a>
     </section>
   );
