@@ -16,6 +16,7 @@ export default function useLenis() {
     setLenisInstance(lenis);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileViewport = window.matchMedia('(max-width: 900px)');
 
     const snap = new Snap(lenis, {
       type: 'proximity',
@@ -36,7 +37,7 @@ export default function useLenis() {
       || document.body.classList.contains('b');
 
     const syncSnapState = () => {
-      if (reducedMotion.matches || isStandaloneMode || glideState.on || activeElements.length === 0) {
+      if (reducedMotion.matches || mobileViewport.matches || isStandaloneMode || glideState.on || activeElements.length === 0) {
         snap.stop();
         return;
       }

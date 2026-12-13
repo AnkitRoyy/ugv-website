@@ -1,5 +1,5 @@
 /* eslint-disable */
-import { glide, scrollToTop } from '../lib/motion';
+import { glide, glideState, scrollToTop } from '../lib/motion';
 import { card, tilt } from '../lib/cards';
 import { DEPTS } from '../data/people';
 import { BLOGS as blogIndex } from '../data/blogs';
@@ -70,6 +70,7 @@ export default function router() {
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const a=e.target.closest&&e.target.closest('a[href^="#/"]');
     if(!a)return;
+    if(glideState.on&&a.closest('nav')){e.preventDefault();return}
     const href=a.getAttribute('href');
     const cur=location.hash||'#/';
     if(href===cur){

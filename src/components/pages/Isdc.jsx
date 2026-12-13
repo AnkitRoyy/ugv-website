@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const VALKYRIE_SYSTEMS = {
   mechanical: {
@@ -245,14 +245,29 @@ export default function Isdc() {
     return match ? Number(match[1]) : 2026;
   });
   const [activeSystem, setActiveSystem] = useState('mechanical');
+  const yearsRef = useRef(null);
+  const skipScrollRef = useRef(false);
   const system = VALKYRIE_SYSTEMS[activeSystem];
   const pegasusSystem = PEGASUS_SYSTEMS[activeSystem];
 
   useEffect(() => {
+    const scrollToYears = () => {
+      setTimeout(() => {
+        const el = yearsRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.height === 0 && rect.width === 0) return;
+        const y = Math.max(0, rect.top + window.scrollY - 96);
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }, 100);
+    };
     const syncYear = () => {
       const match = window.location.hash.match(/^#\/isdc\/(2026|2027)$/);
       setYear(match ? Number(match[1]) : 2026);
+      if (match && !skipScrollRef.current) scrollToYears();
+      skipScrollRef.current = false;
     };
+    if (/^#\/isdc\/(2026|2027)$/.test(window.location.hash)) scrollToYears();
     window.addEventListener('hashchange', syncYear);
     return () => window.removeEventListener('hashchange', syncYear);
   }, []);
@@ -260,7 +275,10 @@ export default function Isdc() {
   const selectYear = (nextYear) => {
     setYear(nextYear);
     const nextHash = `#/isdc/${nextYear}`;
-    if (window.location.hash !== nextHash) window.location.hash = nextHash;
+    if (window.location.hash !== nextHash) {
+      skipScrollRef.current = true;
+      window.location.hash = nextHash;
+    }
   };
 
   return (
@@ -284,7 +302,7 @@ export default function Isdc() {
   <div className="mono">ABOUT ISDC</div>
   <p>ISDC is a space robotics engineering competition that challenges university teams to conceptualise, design, develop and operate autonomous flying systems for space-inspired missions. Teams are scored on how well their drone can interpret the mission profile, navigate complex environments, avoid hazards and complete tasks with minimal human intervention. The challenge focuses on guidance, navigation and control, perception, systems engineering and mission reliability. It is a realistic testbed for the kind of aerial platforms that could one day support planetary exploration, infrastructure inspection or logistics in off-world environments.</p>
  </section>
- <div className="ach-filter isdc-years" role="group" aria-label="Choose an ISDC year">
+ <div className="ach-filter isdc-years" ref={yearsRef} role="group" aria-label="Choose an ISDC year">
   <button type="button" className={year === 2026 ? 'on' : ''} aria-pressed={year === 2026} onClick={() => selectYear(2026)}>2026</button>
   <button type="button" className={year === 2027 ? 'on' : ''} aria-pressed={year === 2027} onClick={() => selectYear(2027)}>2027</button>
  </div>

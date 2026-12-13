@@ -1,5 +1,5 @@
 /* eslint-disable */
-import { glide } from '../lib/motion';
+import { glide, glideState } from '../lib/motion';
 import { route } from './router';
 
 export default function nav() {
@@ -11,6 +11,12 @@ const closeMobileMenu=()=>{
  mobileMenu.setAttribute('aria-expanded','false');
  mobileMenu.setAttribute('aria-label','Open navigation');
 };
+const navEl=document.getElementById('nav');
+if(navEl){
+ navEl.addEventListener('click',e=>{
+  if(glideState.on&&e.target.closest('a')){e.preventDefault();e.stopPropagation()}
+ },true);
+}
 mobileMenu.addEventListener('click',()=>{
  const open=primaryNav.classList.toggle('open');
  mobileMenu.setAttribute('aria-expanded',String(open));
@@ -19,6 +25,7 @@ mobileMenu.addEventListener('click',()=>{
 document.querySelectorAll('nav .l a, nav .nav-cta').forEach(a=>a.addEventListener('click',closeMobileMenu));
 let spyNow=()=>{};
 document.querySelectorAll('nav .brand,.sf-brand').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();
+ if(glideState.on)return;
  closeMobileMenu();
  const inMode=['t','b','pg'].some(c=>document.body.classList.contains(c));
  if(inMode){

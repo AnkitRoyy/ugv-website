@@ -59,7 +59,7 @@ export default function Visuals() {
       <div className="page-head">
         <div className="mono">Visual archive</div>
         <h1>Visuals</h1>
-        <p>Engineering moments, captured in motion</p>
+        <p>Behind the Steel.</p>
       </div>
       <div
         className="vs"
@@ -92,7 +92,7 @@ export default function Visuals() {
               activeIndex={i}
               onActiveChange={setI}
               onInteractionChange={setInteracting}
-              autoPlay={!hover}
+              autoPlay={!hover && onScreen}
             />
           ) : (
             VISUALS.map((v, k) => (

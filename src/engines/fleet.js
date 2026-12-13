@@ -289,7 +289,7 @@ const rows=[...cyl.children];
 let pos=2.4,target=0,sel=-1,raf=0,drag=null,suppress=false,started=false,lock=0;
 const mod=k=>((k%N)+N)%N;
 const near=i=>{let d=mod(i-mod(Math.round(target)));if(d>N/2)d-=N;return d};
-function fill(i){const b=BOTS[i];info.innerHTML=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+function fill(i){const b=BOTS[i],num=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');info.innerHTML=matchMedia('(max-width:640px)').matches?`<b class="r-name">${b.n}</b><span class="r-num">${num}</span>`:num;
  side.innerHTML=`<div class="rs-photo"><img class="rs-bg" src="${b.image}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="rs-image" src="${b.image}" alt="${b.n}" loading="lazy" decoding="async"></div><div class="rs-body"><h3>${b.n}</h3><div class="specs">${specRows(b.s.slice(0,3))}</div><a class="btn p" href="#/bot/${i+1}">Open ${b.n} profile ↗</a></div>`;
 }
 function render(){
@@ -304,7 +304,7 @@ let lt=0;function tick(now){const dt=lt?Math.min(.05,(now-lt)/1000):.016;lt=now;
 function kick(){if(started&&!raf)raf=requestAnimationFrame(tick)}
 function go(t){target=Math.round(t);kick()}
 render();
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){started=true;o.disconnect();kick()}},{threshold:.3}).observe(drum);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){started=true;o.disconnect();kick()}},{threshold:.1}).observe(drum.closest('.roll-main')||drum);
 document.getElementById('rUp').onclick=()=>go(Math.round(target)-1);
 document.getElementById('rDn').onclick=()=>go(Math.round(target)+1);
 drum.addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;e.preventDefault();const now=performance.now();if(now-lock<170)return;lock=now;go(Math.round(target)+Math.sign(e.deltaY))},{passive:false});

@@ -86,9 +86,7 @@ export default function Footer() {
         </div>
 
         <p className="sf-credit">
-          WebDev by{" "}
-          <span>Tushar</span> / <span>Preet</span> /{" "}
-          <span>Himanshu B.</span>
+          WebDev by Tushar / Preet / Himanshu B.
         </p>
       </div>
     </footer>

@@ -1658,11 +1658,11 @@ html[data-theme="light"] .hero-logo svg g {
 }
 
 html[data-theme="light"] .rb-eye {
-    fill: #1c2434
+    fill: #ffffff
 }
 
 html[data-theme="light"] .rb-eye.on {
-    fill: #0a0e17;
+    fill: #ffffff;
     filter: none
 }
 
