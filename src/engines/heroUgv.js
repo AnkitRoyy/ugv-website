@@ -114,8 +114,8 @@ function makeSystem(M){
 
 function getMask(p){const c=document.createElement('canvas');c.width=MW;c.height=MH;const g=c.getContext('2d',{willReadFrequently:true});g.setTransform(SC,0,0,SC,LOGO.tx*SC,LOGO.ty*SC);g.fillStyle='#fff';g.fill(new Path2D(p.d));const d=g.getImageData(0,0,MW,MH).data,m=new Uint8Array(MW*MH);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]>127?1:0;return m}
 const lowSpec=(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2;
-let M,sys;try{M=buildModel(getMask,lowSpec?28000:52000,lowSpec?5000:9000);sys=makeSystem(M)}catch(err){root.classList.add('nogl');return}
-const U={uTime:{value:0},uK:{value:900},uSize:{value:.024},uLight:{value:0},uScanY:{value:0},uScan:{value:0},uShell:{value:1},uFade:{value:0},uWave:{value:-9},uBuildY:{value:-9},uDis:{value:0}};
+let M,sys;try{M=buildModel(getMask,lowSpec?16000:26000,lowSpec?2800:4800);sys=makeSystem(M)}catch(err){root.classList.add('nogl');return}
+const U={uTime:{value:0},uK:{value:900},uSize:{value:.022},uLight:{value:0},uScanY:{value:0},uScan:{value:0},uShell:{value:1},uFade:{value:0},uWave:{value:-9},uBuildY:{value:-9},uDis:{value:0}};
 const geo=new T.BufferGeometry();
 geo.setAttribute('position',new T.BufferAttribute(sys.Ps,3).setUsage(T.DynamicDrawUsage));geo.setAttribute('aD',new T.BufferAttribute(sys.DD,1).setUsage(T.DynamicDrawUsage));
 geo.setAttribute('aN',new T.BufferAttribute(M.nrm,3));geo.setAttribute('aT',new T.BufferAttribute(M.typ,1));geo.setAttribute('aE',new T.BufferAttribute(M.edg,1));
@@ -139,15 +139,15 @@ void main(){
  if(aT<.5)alb=vec3(.88,.90,.94);else if(aT<1.5)alb=vec3(.96,.97,1.);else if(aT<2.5)alb=vec3(.28,.30,.34);else if(aT<3.5)alb=vec3(.74,.78,.84);else if(aT<4.5)alb=vec3(.82,.85,.90);else if(aT<5.5)alb=vec3(.58,.64,.72);else alb=vec3(.54,.60,.68);
  vec3 col;
  if(uLight>.5){
-  float l=clamp(lum*.72+rim*.3,0.,1.);col=mix(vec3(.05,.06,.08),vec3(.56,.6,.66),l)*((aT>2.4&&aT<3.5)?.8:1.);if(aT>1.5&&aT<2.5)col=vec3(.16,.18,.21)+l*.12;a=mix(.86,.96,idleSol);
-  col=mix(col,vec3(.3,.34,.4),aD*.6);
+  float l=clamp(lum*.72+rim*.3,0.,1.);col=mix(vec3(.18,.21,.26),vec3(.64,.68,.74),l)*((aT>2.4&&aT<3.5)?.85:1.);if(aT>1.5&&aT<2.5)col=vec3(.22,.25,.29)+l*.12;a=mix(.52,.66,idleSol);
+  col=mix(col,vec3(.36,.40,.46),aD*.6);
  }else{
-  col=alb*(E*.52+vec3(wrap*.36)+rim*.42)*mix(1.,.62,idleSol);if(aT>1.5&&aT<2.5)col=vec3(.34,.37,.42)*(.75+.45*lum);
-  a=(aT>1.5&&aT<2.5)?.58:(aT>4.5&&aT<5.5)?mix(.42,.22,idleSol):mix(.62,.28,idleSol);
-  float tw=pow(.5+.5*sin(uTime*(.6+rn*1.6)+rn*40.),26.)*.22*(1.-idleSol*.85);col+=alb*tw;
+  col=alb*(E*.72+vec3(wrap*.52)+rim*.58)*mix(1.,.86,idleSol);if(aT>1.5&&aT<2.5)col=vec3(.45,.49,.55)*(.85+.5*lum);
+  a=(aT>1.5&&aT<2.5)?.75:(aT>4.5&&aT<5.5)?mix(.58,.38,idleSol):mix(.78,.48,idleSol);
+  float tw=pow(.5+.5*sin(uTime*(.6+rn*1.6)+rn*40.),26.)*.26*(1.-idleSol*.85);col+=alb*tw;
   col=mix(col,vec3(.96,.99,1.),aD*.95);
  }
- if(aT>5.5)a=.34*uShell*(uLight>.5?1.35:1.);
+ if(aT>5.5)a=.34*uShell*(uLight>.5?.85:1.35);
  a*=mix(1.,.52,aD);
  vec3 acc=uLight>.5?vec3(.0,.3,.7):vec3(.62,.84,1.);col+=acc*(sc+wv*.9+bf*.9)*(uLight>.5?.7:.9);a=a*(1.-uScan*.5*(1.-sc))+(sc+wv*.5+bd*.25+bf*.3)*.4*(aT>5.5?0.:1.);
  vec4 mv=modelViewMatrix*vec4(position,1.);float depth=clamp(1.25-(-mv.z-10.)*.06,.6,1.);
@@ -165,7 +165,7 @@ void main(){
  vec3 N=normalize(aN);float rn=h1(position.x*13.1+position.y*7.7+position.z*3.3);
  vec3 V=normalize(cameraPosition-position);float ndv=max(dot(N,V),0.);
  float wrap=.55+.45*max(dot(N,normalize(vec3(.35,.65,.85))),0.);float rim=pow(1.-ndv,2.6);
- vec3 col=uLight>.5?vec3(.22,.25,.29)*(wrap+.2):vec3(.38,.41,.46)*(wrap+.25+rim*.3);
+ vec3 col=uLight>.5?vec3(.22,.25,.29)*(wrap+.2):vec3(.52,.56,.62)*(wrap+.35+rim*.35);
  col=mix(col,uLight>.5?vec3(.12,.14,.18):vec3(.68,.74,.82),aD*.6);
  float sc=exp(-pow((position.y-uScanY)*2.6,2.))*uScan,wv=exp(-pow((position.y-uWave)*3.2,2.))*step(-5.,uWave);
  col+=(uLight>.5?vec3(.0,.3,.7):vec3(.62,.84,1.))*(sc+wv*.9)*.6;
@@ -184,7 +184,7 @@ const fmat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.Ad
 void main(){vec3 p=position;float w=0.;
  for(int i=0;i<4;i++){float age=uTime-uP[i].z;if(age>0.&&age<2.6){float d=length(p.xz-uP[i].xy);float r=age*4.2;w+=sin((d-r)*7.)*exp(-pow(d-r,2.)*1.6)*(1.-age/2.6)*.22*uP[i].w;}}
  p.y+=w+.012*sin(uTime*1.2+aR*3.);
- vA=((1.-smoothstep(2.3,3.6,aR))*(.26+.38*aRn)+abs(w)*1.6)*(uLight>.5?1.5:1.)*uFade;
+ vA=((1.-smoothstep(2.3,3.6,aR))*(.26+.38*aRn)+abs(w)*1.6)*(uLight>.5?.95:1.35)*uFade;
  vC=uLight>.5?vec3(.16,.18,.22):vec3(.74,.78,.86);vC+=abs(w)*(uLight>.5?vec3(.0,.1,.3):vec3(.3,.35,.5));
  vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*uK*(1.+abs(w)*6.)/max(.1,-mv.z);}`,
  fragmentShader:`varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5||vA<.01)discard;gl_FragColor=vec4(vC,smoothstep(.5,.1,d)*vA);}`});
@@ -234,7 +234,7 @@ const up=ev=>{if(ev.type==='pointerup'&&drag&&!drag.on&&performance.now()-down.t
 cv.addEventListener('contextmenu',ev=>ev.preventDefault());
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{if(!drag)ptr.in=false});
 cv.addEventListener('keydown',ev=>{const k=ev.key;if(k===' '){doBurst();used();ev.preventDefault()}else if(k==='ArrowLeft'){yaw=cl(yaw+.15,YAW0-THETA,YAW0+THETA);used()}else if(k==='ArrowRight'){yaw=cl(yaw-.15,YAW0-THETA,YAW0+THETA);used()}else if(k==='ArrowUp'){pit=cl(pit+.05,-.15,.85);used();ev.preventDefault()}else if(k==='ArrowDown'){pit=cl(pit-.05,-.15,.85);used();ev.preventDefault()}});
-function applyQuality(){const vFrac=cl(Math.sqrt((W*H)/(580*480)),.45,1),fScale=[1,.85,.72,.58][lvl]||.58;sys.setActive(M.N*vFrac*fScale);geo.setDrawRange(0,sys.NA);U.uSize.value=.024*cl(Math.sqrt(M.N/sys.NA),1,1.35)}
+function applyQuality(){const vFrac=cl(Math.sqrt((W*H)/(580*480)),.45,1),fScale=[1,.85,.72,.58][lvl]||.58;sys.setActive(M.N*vFrac*fScale);geo.setDrawRange(0,sys.NA);U.uSize.value=.022*cl(Math.sqrt(M.N/sys.NA),1,1.25)}
 function size(){W=root.clientWidth||1;H=root.clientHeight||1;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();fit=Math.max(1,1.05/C.aspect);U.uK.value=H*R.getPixelRatio()*.5/Math.tan(C.fov*PI/360);applyQuality()}
 size();new ResizeObserver(size).observe(root);
 new IntersectionObserver(es_=>{vis=es_[0].isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(frame)}},{rootMargin:'80px'}).observe(root);

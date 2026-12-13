@@ -1658,12 +1658,12 @@ html[data-theme="light"] .hero-logo svg g {
 }
 
 html[data-theme="light"] .rb-eye {
-    fill: #aab2c2
+    fill: #1c2434
 }
 
 html[data-theme="light"] .rb-eye.on {
-    fill: var(--acc);
-    filter: drop-shadow(0 0 10px rgba(var(--acc-rgb), .7))
+    fill: #0a0e17;
+    filter: none
 }
 
 html[data-theme="light"] .scrollcue {

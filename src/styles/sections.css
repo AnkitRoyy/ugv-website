@@ -286,12 +286,12 @@ nav .l a.on {
 }
 
 .rb-eye {
-    fill: #4d5464
+    fill: #151922
 }
 
 .rb-eye.on {
-    fill: var(--acc);
-    filter: drop-shadow(0 0 12px rgba(var(--acc-rgb), .9))
+    fill: #090b10;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, .35))
 }
 
 .brand-trail {
