@@ -20,10 +20,17 @@ export function scrollToTop(){
  if(lenisInstance)lenisInstance.scrollTo(0,{immediate:true,force:true});
  else scrollTo({top:0,behavior:'instant'});
 }
+const ZERO_OFFSET_IDS=new Set(['about','fleet','council','teams','achievements','papers','sponsors','visuals','blogs','contact']);
+export function getSectionScrollTarget(el,off){
+ const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+ const offset=off==null?(typeof el==='number'?0:(el.id==='show'?84:(ZERO_OFFSET_IDS.has(el.id)?0:76))):off;
+ const y=typeof el==='number'?el:el.getBoundingClientRect().top+window.scrollY-offset;
+ return Math.max(0,Math.min(max,y));
+}
 export function glide(el,off){
  if(lenisInstance)lenisInstance.resize();
- const y0=lenisInstance?lenisInstance.scroll:window.scrollY,max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
- const y1=Math.max(0,Math.min(max,typeof el==='number'?el:el.getBoundingClientRect().top+window.scrollY-(off==null?(el.id==='show'?84:(['about','fleet','achievements','papers','sponsors','visuals','blogs','contact'].includes(el.id)?0:76)):off)));
+ const y0=lenisInstance?lenisInstance.scroll:window.scrollY;
+ const y1=getSectionScrollTarget(el,off);
  cancelGlide();
  if(CALM||Math.abs(y1-y0)<3){if(lenisInstance)lenisInstance.scrollTo(y1,{immediate:true,force:true});else scrollTo({top:y1,behavior:'instant'});return}
  const dur=Math.min(1500,Math.max(650,420+Math.abs(y1-y0)*.28)),t0=performance.now(),ev=['wheel','touchstart','keydown','pointerdown'];

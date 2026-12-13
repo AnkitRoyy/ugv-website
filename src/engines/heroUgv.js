@@ -114,8 +114,8 @@ function makeSystem(M){
 
 function getMask(p){const c=document.createElement('canvas');c.width=MW;c.height=MH;const g=c.getContext('2d',{willReadFrequently:true});g.setTransform(SC,0,0,SC,LOGO.tx*SC,LOGO.ty*SC);g.fillStyle='#fff';g.fill(new Path2D(p.d));const d=g.getImageData(0,0,MW,MH).data,m=new Uint8Array(MW*MH);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]>127?1:0;return m}
 const lowSpec=(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2;
-let M,sys;try{M=buildModel(getMask,lowSpec?48000:68000,lowSpec?8500:12000);sys=makeSystem(M)}catch(err){root.classList.add('nogl');return}
-const U={uTime:{value:0},uK:{value:900},uSize:{value:.036},uLight:{value:0},uScanY:{value:0},uScan:{value:0},uShell:{value:1},uFade:{value:0},uWave:{value:-9},uBuildY:{value:-9},uDis:{value:0}};
+let M,sys;try{M=buildModel(getMask,lowSpec?28000:52000,lowSpec?5000:9000);sys=makeSystem(M)}catch(err){root.classList.add('nogl');return}
+const U={uTime:{value:0},uK:{value:900},uSize:{value:.024},uLight:{value:0},uScanY:{value:0},uScan:{value:0},uShell:{value:1},uFade:{value:0},uWave:{value:-9},uBuildY:{value:-9},uDis:{value:0}};
 const geo=new T.BufferGeometry();
 geo.setAttribute('position',new T.BufferAttribute(sys.Ps,3).setUsage(T.DynamicDrawUsage));geo.setAttribute('aD',new T.BufferAttribute(sys.DD,1).setUsage(T.DynamicDrawUsage));
 geo.setAttribute('aN',new T.BufferAttribute(M.nrm,3));geo.setAttribute('aT',new T.BufferAttribute(M.typ,1));geo.setAttribute('aE',new T.BufferAttribute(M.edg,1));
@@ -152,7 +152,7 @@ void main(){
  vec3 acc=uLight>.5?vec3(.0,.3,.7):vec3(.62,.84,1.);col+=acc*(sc+wv*.9+bf*.9)*(uLight>.5?.7:.9);a=a*(1.-uScan*.5*(1.-sc))+(sc+wv*.5+bd*.25+bf*.3)*.4*(aT>5.5?0.:1.);
  vec4 mv=modelViewMatrix*vec4(position,1.);float depth=clamp(1.25-(-mv.z-10.)*.06,.6,1.);
  vC=col;vA=(aT>1.5&&aT<2.5)?0.:a*uFade*depth;vD=aD;vB=bd;vSol=idleSol;gl_Position=vA<.01?vec4(2.,2.,2.,1.):projectionMatrix*mv;
- gl_PointSize=uSize*uK*(1.+idleSol*.7+aD*1.45+sc*.7+wv*.6+bd*.65+lum*.08)/max(.1,-mv.z);}`,
+ gl_PointSize=uSize*uK*(1.+idleSol*.28+aD*1.45+sc*.7+wv*.6+bd*.65+lum*.08)/max(.1,-mv.z);}`,
  fragmentShader:`varying vec3 vC;varying float vA,vD,vB,vSol;uniform float uTime;void main(){vec2 p=gl_PointCoord-.5;float ca=cos(uTime*1.8+vB*6.28),sa=sin(uTime*1.8+vB*6.28);vec2 rp=mix(p,vec2(p.x*ca-p.y*sa,p.x*sa+p.y*ca),vB);float d=mix(length(p),max(abs(rp.x),abs(rp.y)),vB);if(d>.5||vA<.01)discard;float s=smoothstep(.5,mix(mix(.08,.34,vSol),0.,vD),d);float facet=1.+vB*(dot(rp,vec2(.8,.6))*.55);gl_FragColor=vec4(vC*facet,mix(s,s*s,vD*.75)*vA);}`});
 const pts=new T.Points(geo,mat);pts.frustumCulled=false;pts.renderOrder=3;S.add(pts);
 
@@ -176,7 +176,7 @@ void main(){
 const eyePts=new T.Points(geo,eyeMat);eyePts.frustumCulled=false;eyePts.renderOrder=4;S.add(eyePts);
 
 const fp=[],fr=[],frn=[],frg=rngf(9);
-for(let rr=.3;rr<3.6;rr+=.12){const n=Math.floor(TAU*rr/.075);for(let k=0;k<n;k++){const a=k/n*TAU+frg()*.05,r2=rr+(frg()-.5)*.03;fp.push(Math.cos(a)*r2,FLOOR,Math.sin(a)*r2);fr.push(r2);frn.push(frg())}}
+for(let rr=.3;rr<3.6;rr+=.09){const n=Math.floor(TAU*rr/.055);for(let k=0;k<n;k++){const a=k/n*TAU+frg()*.05,r2=rr+(frg()-.5)*.03;fp.push(Math.cos(a)*r2,FLOOR,Math.sin(a)*r2);fr.push(r2);frn.push(frg())}}
 const fgeo=new T.BufferGeometry();fgeo.setAttribute('position',new T.Float32BufferAttribute(fp,3));fgeo.setAttribute('aR',new T.Float32BufferAttribute(fr,1));fgeo.setAttribute('aRn',new T.Float32BufferAttribute(frn,1));
 const FU={uTime:U.uTime,uK:U.uK,uSize:{value:.026},uLight:U.uLight,uFade:U.uFade,uP:{value:[0,1,2,3].map(()=>new T.Vector4(0,0,-99,0))}};
 const fmat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:FU,
@@ -234,7 +234,7 @@ const up=ev=>{if(ev.type==='pointerup'&&drag&&!drag.on&&performance.now()-down.t
 cv.addEventListener('contextmenu',ev=>ev.preventDefault());
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{if(!drag)ptr.in=false});
 cv.addEventListener('keydown',ev=>{const k=ev.key;if(k===' '){doBurst();used();ev.preventDefault()}else if(k==='ArrowLeft'){yaw=cl(yaw+.15,YAW0-THETA,YAW0+THETA);used()}else if(k==='ArrowRight'){yaw=cl(yaw-.15,YAW0-THETA,YAW0+THETA);used()}else if(k==='ArrowUp'){pit=cl(pit+.05,-.15,.85);used();ev.preventDefault()}else if(k==='ArrowDown'){pit=cl(pit-.05,-.15,.85);used();ev.preventDefault()}});
-function applyQuality(){const vFrac=cl(Math.sqrt((W*H)/(580*480)),.45,1),fScale=[1,.85,.72,.58][lvl]||.58;sys.setActive(M.N*vFrac*fScale);geo.setDrawRange(0,sys.NA);U.uSize.value=.036*cl(Math.sqrt(80000/sys.NA),1,1.55)}
+function applyQuality(){const vFrac=cl(Math.sqrt((W*H)/(580*480)),.45,1),fScale=[1,.85,.72,.58][lvl]||.58;sys.setActive(M.N*vFrac*fScale);geo.setDrawRange(0,sys.NA);U.uSize.value=.024*cl(Math.sqrt(M.N/sys.NA),1,1.35)}
 function size(){W=root.clientWidth||1;H=root.clientHeight||1;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();fit=Math.max(1,1.05/C.aspect);U.uK.value=H*R.getPixelRatio()*.5/Math.tan(C.fov*PI/360);applyQuality()}
 size();new ResizeObserver(size).observe(root);
 new IntersectionObserver(es_=>{vis=es_[0].isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(frame)}},{rootMargin:'80px'}).observe(root);
