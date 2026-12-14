@@ -10,28 +10,28 @@ export default function Teams() {
 <div className="wheel-stage">
   <div className="wheel-wrap" id="dept-wheel" aria-label="Department Head Selector Wheel">
 
-    <a href="#/software" className="w-slice top active" data-dept="software">
+    <a href="/software" className="w-slice top active" data-dept="software">
       <div className="w-node">
         <div className="w-bust"><FaLaptopCode className="w-dept-icon" aria-hidden="true" /></div>
         <span className="w-title">Software</span>
       </div>
     </a>
 
-    <a href="#/mechanical" className="w-slice left" data-dept="mechanical">
+    <a href="/mechanical" className="w-slice left" data-dept="mechanical">
       <div className="w-node">
         <div className="w-bust w-bust-gears"><FaGear className="w-dept-icon gear-large" aria-hidden="true" /><FaGear className="w-dept-icon gear-small" aria-hidden="true" /></div>
         <span className="w-title">Mechanical</span>
       </div>
     </a>
 
-    <a href="#/electrical" className="w-slice right" data-dept="electrical">
+    <a href="/electrical" className="w-slice right" data-dept="electrical">
       <div className="w-node">
         <div className="w-bust"><FaBolt className="w-dept-icon" aria-hidden="true" /></div>
         <span className="w-title">Electrical</span>
       </div>
     </a>
 
-    <a href="#/research" className="w-slice bottom" data-dept="research">
+    <a href="/research" className="w-slice bottom" data-dept="research">
       <div className="w-node">
         <div className="w-bust"><FaBook className="w-dept-icon" aria-hidden="true" /></div>
         <span className="w-title">Research</span>
@@ -66,7 +66,7 @@ export default function Teams() {
         <div><span>Department Heads</span><span id="wd-heads">02 Leads</span></div>
         <div><span>Team Size</span><span id="wd-members">12 Members</span></div>
       </div>
-      <a id="wd-cta" className="btn p" href="#/software">Open Software team ↗</a>
+      <a id="wd-cta" className="btn p" href="/software">Open Software team ↗</a>
     </div>
   </div>
 </div>

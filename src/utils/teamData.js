@@ -30,7 +30,6 @@ import aarnavKansalImg from "../assets/team/aarnav_kansal.jpeg";
 
 import tanishqKhannaImg from "../assets/team/tanishq_khanna.jpeg";
 import priyanshuSinghImg from "../assets/team/priyanshu_singh.jpeg";
-import ayushmanBandyopadhyayImg from "../assets/team/ayushman_bandyopadhyay.jpeg";
 import piyushImg from "../assets/team/piyush.png";
 
 import bhanupriyaImg from "../assets/team/bhanupriya.jpeg";
@@ -406,13 +405,6 @@ export const DEPARTMENTS = {
       image: priyanshuSinghImg,
       instagram: "https://www.instagram.com/priyyanshu.27",
       linkedin: "https://www.linkedin.com/in/priyanshu-singh-288480434",
-    },
-    {
-      name: "Ayushman Bandyopadhyay",
-      role: "Member",
-      image: ayushmanBandyopadhyayImg,
-      instagram: "https://www.instagram.com/thetypicalduelist",
-      linkedin: "https://www.linkedin.com/in/ayushman-banerjee-07551640b",
     },
     {
       name: "Piyush",

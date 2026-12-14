@@ -113,14 +113,14 @@ export default function useLenis() {
       : null;
     if (resizeObserver && mainEl) resizeObserver.observe(mainEl);
     updateSnapElements();
-    window.addEventListener('hashchange', updateRouteSnapElements);
+    window.addEventListener('popstate', updateRouteSnapElements);
     window.addEventListener('routechange', updateRouteSnapElements);
     window.addEventListener('resize', updateRouteSnapElements);
 
     return () => {
       clearTimeout(routeTimer);
       resizeObserver?.disconnect();
-      window.removeEventListener('hashchange', updateRouteSnapElements);
+      window.removeEventListener('popstate', updateRouteSnapElements);
       window.removeEventListener('routechange', updateRouteSnapElements);
       window.removeEventListener('resize', updateRouteSnapElements);
       reducedMotion.removeEventListener('change', updateReducedMotion);

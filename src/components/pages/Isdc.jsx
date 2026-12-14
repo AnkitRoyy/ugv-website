@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { navigate } from '../../engines/router';
 
 const VALKYRIE_SYSTEMS = {
   mechanical: {
@@ -241,7 +242,7 @@ const PEGASUS_SYSTEM_KEYS = Object.keys(PEGASUS_SYSTEMS);
 
 export default function Isdc() {
   const [year, setYear] = useState(() => {
-    const match = window.location.hash.match(/^#\/isdc\/(2026|2027)$/);
+    const match = window.location.pathname.match(/^\/isdc\/(2026|2027)\/?$/);
     return match ? Number(match[1]) : 2026;
   });
   const [activeSystem, setActiveSystem] = useState('mechanical');
@@ -262,28 +263,32 @@ export default function Isdc() {
       }, 100);
     };
     const syncYear = () => {
-      const match = window.location.hash.match(/^#\/isdc\/(2026|2027)$/);
+      const match = window.location.pathname.match(/^\/isdc\/(2026|2027)\/?$/);
       setYear(match ? Number(match[1]) : 2026);
       if (match && !skipScrollRef.current) scrollToYears();
       skipScrollRef.current = false;
     };
-    if (/^#\/isdc\/(2026|2027)$/.test(window.location.hash)) scrollToYears();
-    window.addEventListener('hashchange', syncYear);
-    return () => window.removeEventListener('hashchange', syncYear);
+    if (/^\/isdc\/(2026|2027)\/?$/.test(window.location.pathname)) scrollToYears();
+    window.addEventListener('popstate', syncYear);
+    window.addEventListener('routechange', syncYear);
+    return () => {
+      window.removeEventListener('popstate', syncYear);
+      window.removeEventListener('routechange', syncYear);
+    };
   }, []);
 
   const selectYear = (nextYear) => {
     setYear(nextYear);
-    const nextHash = `#/isdc/${nextYear}`;
-    if (window.location.hash !== nextHash) {
+    const nextPath = `/isdc/${nextYear}`;
+    if (window.location.pathname !== nextPath) {
       skipScrollRef.current = true;
-      window.location.hash = nextHash;
+      navigate(nextPath);
     }
   };
 
   return (
     <section id="isdc" className="site-page solo">
-<a className="solo-back mono" href="#/">← Home</a>
+<a className="solo-back mono" href="/">← Home</a>
  <section className="spros-about" aria-labelledby="spros-title">
   <img src="https://ugvdtu.in/static/media/spros-logo.bac61dbeadc4492bcb44.png" alt="Space Robotics Society logo" />
   <div className="spros-about-copy">

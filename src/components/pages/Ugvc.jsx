@@ -108,7 +108,7 @@ export default function Ugvc() {
 
   return (
     <section id="ugvc" className="site-page solo">
-      <a className="solo-back mono" href="#/">← Home</a>
+      <a className="solo-back mono" href="/">← Home</a>
       <div className="page-head">
         <div className="mono">UGVC</div>
         <h1>Unmanned Ground<br />Vehicle Challenge.</h1>

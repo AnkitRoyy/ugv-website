@@ -16,7 +16,7 @@ export default function Sponsors() {
       </div>
       <div className="sponsor-cta-bar">
         <p className="sponsor-cta-copy">Interested in supporting innovation and research?</p>
-        <a className="btn p" href="#/contact">Become a Sponsor ↗</a>
+        <a className="btn p" href="/contact">Become a Sponsor ↗</a>
       </div>
     </section>
   );

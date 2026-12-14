@@ -1,6 +1,6 @@
 /* eslint-disable */
 import { glide, glideState } from '../lib/motion';
-import { route } from './router';
+import { navigate, route } from './router';
 
 export default function nav() {
   if (window.__eng_nav) return;
@@ -29,10 +29,10 @@ document.querySelectorAll('nav .brand,.sf-brand').forEach(el=>el.addEventListene
  closeMobileMenu();
  const inMode=['t','b','pg'].some(c=>document.body.classList.contains(c));
  if(inMode){
-  if(location.hash==='#/'||!location.hash){route();window.dispatchEvent(new CustomEvent('routechange'));}
-  else{location.hash='#/';}
+  if(location.pathname==='/'||!location.pathname){route();window.dispatchEvent(new CustomEvent('routechange'));}
+  else{navigate('/');}
  }else{
-  history.replaceState(null,'','#/');
+  history.replaceState(null,'','/');
   glide(0);
   setTimeout(spyNow,60);
  }}));
@@ -44,12 +44,12 @@ function spy(){let cur='';
  else if(document.body.classList.contains('t'))cur='council';
  else if(document.body.classList.contains('b'))cur='fleet';
  else{const y=innerHeight*.32;Object.keys(map).forEach(id=>{const e=document.getElementById(id);if(e&&e.offsetHeight>0&&e.getBoundingClientRect().top<=y)cur=map[id]})}
- links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+cur));
+ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='/'+cur));
  document.querySelectorAll('nav .dd').forEach(d=>d.querySelector('.dd-b').classList.toggle('on',!!d.querySelector('a.on')));
  cta.classList.toggle('on',cur==='contact');
  bar.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4)+')';home.classList.toggle('scrolled',scrollY>40)}
 spyNow=spy;
-let sq=0;addEventListener('scroll',()=>{if(!sq){sq=1;requestAnimationFrame(()=>{sq=0;spy()})}},{passive:true});addEventListener('hashchange',()=>setTimeout(spy,60));addEventListener('routechange',()=>setTimeout(spy,60));spy();
+let sq=0;addEventListener('scroll',()=>{if(!sq){sq=1;requestAnimationFrame(()=>{sq=0;spy()})}},{passive:true});addEventListener('popstate',()=>setTimeout(spy,60));addEventListener('routechange',()=>setTimeout(spy,60));spy();
 })();
 (function(){
 const dds=[...document.querySelectorAll('nav .dd')],hov=matchMedia('(hover:hover)');

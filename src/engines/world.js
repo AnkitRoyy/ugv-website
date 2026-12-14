@@ -54,9 +54,9 @@ window.setWorldTheme=function(light){var c=light?0xe9edf3:0x06070a,accent=light?
 window.setWorldTheme(document.documentElement.getAttribute('data-theme')==='light');
 
 const INTRO=(function(){
- const root=document.documentElement,hh=location.hash,o={on:false,skip:false,step(){}};
+ const root=document.documentElement,hh=location.hash,pp=location.pathname,o={on:false,skip:false,step(){}};
  const unlock=()=>root.classList.remove('intro','introlock','hero-live');
- if(still||(hh&&hh!=='#'&&hh!=='#/')){unlock();return o}
+ if(still||(pp&&pp!=='/')||(hh&&hh!=='#'&&hh!=='#/')){unlock();return o}
  try{history.scrollRestoration='manual'}catch(e){}
  scrollTo(0,0);window.__introPending=1;o.on=true;root.classList.add('hero-live');
  const iv=rv.clone(true);iv.rotation.order='YXZ';sc.add(iv);

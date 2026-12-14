@@ -7,7 +7,7 @@ const pad = (n) => String(n).padStart(2, '0');
 
 function Card({ b, i, featured }) {
   return (
-    <a className={`bl-card${featured ? ' feat' : ''}`} href={`#/blogs/${b.slug}`} style={{ '--i': i }}>
+    <a className={`bl-card${featured ? ' feat' : ''}`} href={`/blogs/${b.slug}`} style={{ '--i': i }}>
       <div className="bl-cover">
         {b.cover ? <img src={base + b.cover} alt="" loading="lazy" decoding="async" /> : <span className="bl-ph mono">{pad(i + 1)} / {b.category.toUpperCase()}</span>}
         <span className="bl-chip-on">{b.category}</span>
