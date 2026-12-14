@@ -66,14 +66,14 @@ nav .l a:hover{color:var(--t1)}
 .card:hover .info{opacity:0}
 
 .wheel-stage{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(28px,4vw,48px);align-items:center}
-.wheel-wrap{position:relative;width:min(440px,86vw);aspect-ratio:1;border-radius:50%;background:var(--raised);border:1px solid var(--b2);overflow:hidden;user-select:none;transition:border-color .3s}
+.wheel-wrap{position:relative;width:min(440px,86vw);aspect-ratio:1;border-radius:50%;background:var(--raised);border:1px solid var(--b2);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .3s}
 .wheel-wrap:hover{border-color:var(--b3)}
-.w-slice{position:absolute;inset:0;background:var(--raised);cursor:pointer;transition:background .3s ease}
-.w-slice::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 13px,rgba(255,255,255,.035) 13px 14px);opacity:.7;transition:opacity .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.w-slice.top{clip-path:polygon(0 0,100% 0,50% 50%)}
-.w-slice.left{clip-path:polygon(0 0,0 100%,50% 50%)}
-.w-slice.right{clip-path:polygon(100% 0,100% 100%,50% 50%)}
-.w-slice.bottom{clip-path:polygon(0 100%,100% 100%,50% 50%)}
+.w-slice{position:absolute;inset:0;display:block;background:var(--raised);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .3s ease}
+.w-slice::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(45deg,transparent 0 13px,rgba(255,255,255,.035) 13px 14px);opacity:.7;transition:opacity .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.w-slice.top{-webkit-clip-path:polygon(0 0,100% 0,50% 50%);clip-path:polygon(0 0,100% 0,50% 50%)}
+.w-slice.left{-webkit-clip-path:polygon(0 0,0 100%,50% 50%);clip-path:polygon(0 0,0 100%,50% 50%)}
+.w-slice.right{-webkit-clip-path:polygon(100% 0,100% 100%,50% 50%);clip-path:polygon(100% 0,100% 100%,50% 50%)}
+.w-slice.bottom{-webkit-clip-path:polygon(0 100%,100% 100%,50% 50%);clip-path:polygon(0 100%,100% 100%,50% 50%)}
 .w-slice.active{background:var(--over)}
 .w-slice.active::before{opacity:1;transform:scale(1.01)}
 

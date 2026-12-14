@@ -1,6 +1,7 @@
 /* eslint-disable */
 import { BOTS } from '../data/vehicles';
 import { specRows } from '../lib/specs';
+import { navigate } from './router';
 import THREE from '../lib/threeLegacy';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -272,9 +273,9 @@ export function showBot(i){
   else showBotModel(hero,b.n);
 document.getElementById('bot-d').textContent=b.d;
   document.getElementById('bot-s').innerHTML=specRows(b.s);
-  document.getElementById('bot-sw').innerHTML=BOTS.map((x,j)=>`<a href="#/bot/${j+1}" class="${j===i?'active':''}">0${j+1} ${x.n}</a>`).join('');
-  document.getElementById('bot-prev').href='#/bot/'+(((i+n-1)%n)+1);
-  document.getElementById('bot-next').href='#/bot/'+(((i+1)%n)+1);
+  document.getElementById('bot-sw').innerHTML=BOTS.map((x,j)=>`<a href="/bot/${j+1}" class="${j===i?'active':''}">0${j+1} ${x.n}</a>`).join('');
+  document.getElementById('bot-prev').href='/bot/'+(((i+n-1)%n)+1);
+  document.getElementById('bot-next').href='/bot/'+(((i+1)%n)+1);
 }
 export default function fleet() {
   if (window.__eng_fleet) return;
@@ -284,13 +285,13 @@ const N=BOTS.length,STEP=34,R=130,PITCH=72,PER=N*STEP;
 const drum=document.getElementById('drum'),cyl=document.getElementById('drumCyl'),side=document.getElementById('rollSide'),info=document.getElementById('rInfo');
 const wrap=a=>((a+PER/2)%PER+PER)%PER-PER/2;
 cyl.style.transform='translateZ('+(-R)+'px)';
-cyl.innerHTML=BOTS.map((b,i)=>`<a class="drum-row" href="#/bot/${i+1}" data-i="${i}" draggable="false"><span class="n">0${i+1}</span><span class="v">${b.n}</span><span class="y">${b.platform}</span><span class="d">${b.focus}</span><span class="a">↗</span></a>`).join('');
+cyl.innerHTML=BOTS.map((b,i)=>`<a class="drum-row" href="/bot/${i+1}" data-i="${i}" draggable="false"><span class="n">0${i+1}</span><span class="v">${b.n}</span><span class="y">${b.platform}</span><span class="d">${b.focus}</span><span class="a">↗</span></a>`).join('');
 const rows=[...cyl.children];
 let pos=2.4,target=0,sel=-1,raf=0,drag=null,suppress=false,started=false,lock=0;
 const mod=k=>((k%N)+N)%N;
 const near=i=>{let d=mod(i-mod(Math.round(target)));if(d>N/2)d-=N;return d};
 function fill(i){const b=BOTS[i],num=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');info.innerHTML=matchMedia('(max-width:640px)').matches?`<b class="r-name">${b.n}</b><span class="r-num">${num}</span>`:num;
- side.innerHTML=`<div class="rs-photo"><img class="rs-bg" src="${b.image}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="rs-image" src="${b.image}" alt="${b.n}" loading="lazy" decoding="async"></div><div class="rs-body"><h3>${b.n}</h3><div class="specs">${specRows(b.s.slice(0,3))}</div><a class="btn p" href="#/bot/${i+1}">Open ${b.n} profile ↗</a></div>`;
+ side.innerHTML=`<div class="rs-photo"><img class="rs-bg" src="${b.image}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="rs-image" src="${b.image}" alt="${b.n}" loading="lazy" decoding="async"></div><div class="rs-body"><h3>${b.n}</h3><div class="specs">${specRows(b.s.slice(0,3))}</div><a class="btn p" href="/bot/${i+1}">Open ${b.n} profile ↗</a></div>`;
 }
 function render(){
  rows.forEach((el,i)=>{const a=wrap((pos-i)*STEP);
@@ -308,7 +309,7 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){started=true;o.discon
 document.getElementById('rUp').onclick=()=>go(Math.round(target)-1);
 document.getElementById('rDn').onclick=()=>go(Math.round(target)+1);
 drum.addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;e.preventDefault();const now=performance.now();if(now-lock<170)return;lock=now;go(Math.round(target)+Math.sign(e.deltaY))},{passive:false});
-drum.addEventListener('keydown',e=>{const t=Math.round(target);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();go(t+1)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();go(t-1)}else if(e.key==='Enter'){location.hash='#/bot/'+(sel+1)}});
+drum.addEventListener('keydown',e=>{const t=Math.round(target);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();go(t+1)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();go(t-1)}else if(e.key==='Enter'){navigate('/bot/'+(sel+1))}});
 rows.forEach((r,i)=>r.addEventListener('focus',()=>{if(r.matches(':focus-visible'))go(Math.round(target)+near(i))}));
 drum.addEventListener('dragstart',e=>e.preventDefault());
 drum.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button)return;drag={y:e.clientY,p:target,moved:false};started=true;kick();drum.classList.add('grab')});

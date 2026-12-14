@@ -7,10 +7,26 @@ import { TMAP as TM, previewDept, cancelDeptSwitch } from './teams';
 import { showBot, disposeBotModel } from './fleet';
 const SOLO=['ugvc','isdc','igvc'];
 let glideRaf1=0,glideRaf2=0;
+export function normalizePath(path){
+  if(!path)return '/';
+  let p=String(path).replace(/^#/,'');
+  if(!p.startsWith('/'))p='/'+p;
+  if(p.length>1)p=p.replace(/\/+$/,'');
+  return p||'/';
+}
+export function navigate(path,{replace=false}={}){
+  const next=normalizePath(path);
+  const cur=normalizePath(location.pathname);
+  if(next!==cur){
+    history[replace?'replaceState':'pushState'](null,'',next);
+  }
+  route();
+  window.dispatchEvent(new CustomEvent('routechange'));
+}
 export function route(){const tk=document.getElementById('tk'),tt=document.getElementById('tt'),hd=document.getElementById('hd'),mm=document.getElementById('mm');
   cancelAnimationFrame(glideRaf1);cancelAnimationFrame(glideRaf2);glideRaf1=0;glideRaf2=0;
   cancelDeptSwitch();
-  const raw=location.hash.replace('#/','');
+  const raw=location.pathname.replace(/^\/+|\/+$/g,'');
   const activeSolo=document.body.classList.contains('pg')?document.querySelector('main > .site-page.solo.active'):null;
   const isdcYear=raw.match(/^isdc\/(2026|2027)$/);
   const bm=raw.match(/^bot\/(\d+)$/);
@@ -65,19 +81,21 @@ const soloId=SOLO.includes(raw)?raw:(isdcYear?'isdc':(bl&&blogIndex.some(b=>b.sl
 export default function router() {
   if (window.__eng_router) return;
   window.__eng_router = 1;
+  if (location.hash && location.hash.startsWith('#/')) {
+    history.replaceState(null, '', normalizePath(location.hash.slice(1)));
+  }
   previewDept('software');
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    const a=e.target.closest&&e.target.closest('a[href^="#/"]');
-    if(!a)return;
+    const a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
     if(glideState.on&&a.closest('nav')){e.preventDefault();return}
     const href=a.getAttribute('href');
-    const cur=location.hash||'#/';
-    if(href===cur){
-      e.preventDefault();
-      route();
-      window.dispatchEvent(new CustomEvent('routechange'));
-    }
+    if(!href||(!href.startsWith('/')&&!href.startsWith('#/')))return;
+    if(href.startsWith('//'))return;
+    e.preventDefault();
+    navigate(href);
   });
-  addEventListener('hashchange',route);route();route.n=1;
+  addEventListener('popstate',()=>{route();window.dispatchEvent(new CustomEvent('routechange'));});
+  route();route.n=1;
 }

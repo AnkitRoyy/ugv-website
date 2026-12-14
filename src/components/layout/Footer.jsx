@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="sf">
       <div className="sf-main">
         <div className="sf-id">
-          <a href="#/" className="sf-brand" aria-label="UGV-DTU home">
+          <a href="/" className="sf-brand" aria-label="UGV-DTU home">
             <span className="sf-logo" role="img" aria-label="UGV rover" />
             <span className="sf-name">
               UGV<span>-DTU</span>
@@ -23,23 +23,23 @@ export default function Footer() {
           <div className="sf-col">
             <span className="sf-col-h mono">Explore</span>
             <nav className="sf-links">
-              <a href="#/about">About</a>
-              <a href="#/fleet">Projects</a>
-              <a href="#/sponsors">Sponsors</a>
-              <a href="#/council">Team</a>
-              <a href="#/visuals">Visuals</a>
-              <a href="#/blogs">Blog</a>
+              <a href="/about">About</a>
+              <a href="/fleet">Projects</a>
+              <a href="/sponsors">Sponsors</a>
+              <a href="/council">Team</a>
+              <a href="/visuals">Visuals</a>
+              <a href="/blogs">Blog</a>
             </nav>
           </div>
           <div className="sf-col">
             <span className="sf-col-h mono">Divisions</span>
             <nav className="sf-links">
-              <a href="#/ugvc">UGVC</a>
-              <a href="#/isdc">ISDC</a>
-              <a href="#/igvc">IGVC</a>
-              <a href="#/research">Research</a>
-              <a href="#/achievements">Achievements</a>
-              <a href="#/contact">Contact</a>
+              <a href="/ugvc">UGVC</a>
+              <a href="/isdc">ISDC</a>
+              <a href="/igvc">IGVC</a>
+              <a href="/research">Research</a>
+              <a href="/achievements">Achievements</a>
+              <a href="/contact">Contact</a>
             </nav>
           </div>
         </div>

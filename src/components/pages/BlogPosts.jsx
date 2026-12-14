@@ -37,10 +37,14 @@ function Article({ post, prev, next }) {
   }, [post.file]);
 
   useEffect(() => {
-    const on = () => setActive(window.location.hash === `#/blogs/${post.slug}`);
+    const on = () => setActive(window.location.pathname.replace(/\/+$/, '') === `/blogs/${post.slug}`);
     on();
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    window.addEventListener('popstate', on);
+    window.addEventListener('routechange', on);
+    return () => {
+      window.removeEventListener('popstate', on);
+      window.removeEventListener('routechange', on);
+    };
   }, [post.slug]);
 
   const body = useMemo(() => text.replace(/^#\s+.+\n+/, ''), [text]);
@@ -90,7 +94,7 @@ function Article({ post, prev, next }) {
   return (
     <section id={`blog-${post.slug}`} className="site-page solo bp" ref={wrap}>
       <div className="bp-progress" ref={bar} aria-hidden="true" />
-      <a className="solo-back mono" href="#/blogs">← All stories</a>
+      <a className="solo-back mono" href="/blogs">← All stories</a>
       <header className="bp-head">
         <div className="bp-meta mono"><span className="bp-chip">{post.category}</span><span>{post.date}</span><span>{post.read} min read</span></div>
         <h1>{post.title}</h1>
@@ -109,8 +113,8 @@ function Article({ post, prev, next }) {
         )}
       </div>
       <div className="bp-nav" role="navigation" aria-label="More stories">
-        <a href={`#/blogs/${prev.slug}`}><span className="mono">← Previous</span><b>{prev.title}</b></a>
-        <a href={`#/blogs/${next.slug}`} className="r"><span className="mono">Next →</span><b>{next.title}</b></a>
+        <a href={`/blogs/${prev.slug}`}><span className="mono">← Previous</span><b>{prev.title}</b></a>
+        <a href={`/blogs/${next.slug}`} className="r"><span className="mono">Next →</span><b>{next.title}</b></a>
       </div>
       <button type="button" className="bp-top mono" ref={top} aria-label="Back to top" onClick={() => glide(0)}>↑</button>
     </section>

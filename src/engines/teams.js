@@ -1,6 +1,7 @@
 /* eslint-disable */
 import { card, tilt } from '../lib/cards';
 import { DEPTS, LEADERSHIP } from '../data/people';
+import { navigate } from './router';
 const TM=Object.fromEntries(Object.entries(DEPTS).map(([k,v])=>[k,[v.name,v.desc,v.idx]]));
 export const TMAP=TM;
 export function previewDept(k){
@@ -14,11 +15,11 @@ export function previewDept(k){
   document.getElementById('wd-heads').textContent=String(DEPTS[k].heads.length).padStart(2,'0')+' Leads';
   document.getElementById('wd-members').textContent=String(DEPTS[k].members.length).padStart(2,'0')+' Members';
   const cta=document.getElementById('wd-cta');
-  cta.href='#/'+k;
+  cta.href='/'+k;
   cta.textContent='Open '+d[0]+' team ↗';
   const pc=document.getElementById('w-preview-card');
 const heads=k==='mechanical'?DEPTS[k].heads.slice(0,2):DEPTS[k].heads.slice(0,1);
-pc.innerHTML=`<div class="wheel-heads">${heads.map(h=>`<a href="#/${k}">${card(h.name,h.role,'',h.image)}</a>`).join('')}</div>`;
+pc.innerHTML=`<div class="wheel-heads">${heads.map(h=>`<a href="/${k}">${card(h.name,h.role,'',h.image)}</a>`).join('')}</div>`;
   tilt();
 }
 let deptSwitchTimer=null;
@@ -43,7 +44,7 @@ function switchDepartment(k){
   overlay.classList.add('active');
   clearTimeout(deptSwitchTimer);
   clearTimeout(deptCleanupTimer);
-  deptSwitchTimer=setTimeout(()=>{deptSwitchTimer=null;location.hash='#/'+k;},620);
+  deptSwitchTimer=setTimeout(()=>{deptSwitchTimer=null;navigate('/'+k);},620);
   deptCleanupTimer=setTimeout(()=>{deptCleanupTimer=null;overlay.classList.remove('active');},1250);
 }
 export default function teams() {
@@ -56,29 +57,48 @@ export default function teams() {
   const slices=[...document.querySelectorAll('.w-slice')];
   const order=['software','electrical','research','mechanical'];
   let selected='software';
+  let lastPointerType='';
+  const isTouchMode=()=>lastPointerType==='touch'||(!lastPointerType&&window.matchMedia?.('(hover: none)').matches);
+  const getDeptFromPoint=(clientX,clientY)=>{
+    if(!wheel||(!clientX&&!clientY))return null;
+    const rect=wheel.getBoundingClientRect();
+    if(!rect.width||!rect.height)return null;
+    const dx=clientX-(rect.left+rect.width/2);
+    const dy=clientY-(rect.top+rect.height/2);
+    if(Math.abs(dx)>=Math.abs(dy))return dx>=0?'electrical':'mechanical';
+    return dy>=0?'research':'software';
+  };
   if(wheel){
+    wheel.addEventListener('pointerdown',e=>{lastPointerType=e.pointerType||'';});
+    wheel.addEventListener('touchstart',()=>{lastPointerType='touch';},{passive:true});
     wheel.addEventListener('pointerleave',()=>previewDept(selected));
     wheel.addEventListener('focusout',e=>{if(!wheel.contains(e.relatedTarget))previewDept(selected)});
   }
   slices.forEach(el=>{
-    const dept=el.dataset.dept;
-    el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Select '+TM[dept][0]+' department');
-    el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')previewDept(dept)});
-    el.addEventListener('focus',()=>previewDept(dept));
+    const sliceDept=el.dataset.dept;
+    el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Select '+TM[sliceDept][0]+' department');
+    el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')previewDept(sliceDept)});
+    el.addEventListener('focus',()=>previewDept(sliceDept));
     el.addEventListener('click',e=>{
       e.preventDefault();
+      const dept=getDeptFromPoint(e.clientX,e.clientY)||sliceDept;
+      if(isTouchMode()&&dept===selected){
+        switchDepartment(dept);
+        return;
+      }
       selected=dept;
       previewDept(selected);
     });
     el.addEventListener('dblclick',e=>{
       e.preventDefault();
+      const dept=getDeptFromPoint(e.clientX,e.clientY)||sliceDept;
       selected=dept;
       previewDept(selected);
       switchDepartment(dept);
     });
     el.addEventListener('keydown',e=>{
-      const i=order.indexOf(dept);
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();selected=dept;previewDept(selected)}
+      const i=order.indexOf(sliceDept);
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();selected=sliceDept;previewDept(selected)}
       else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();slices.find(s=>s.dataset.dept===order[(i+1)%4]).focus()}
       else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();slices.find(s=>s.dataset.dept===order[(i+3)%4]).focus()}
     });
@@ -88,7 +108,7 @@ document.querySelectorAll('#team-mini-switch a').forEach(el=>el.addEventListener
   e.preventDefault();if(!el.classList.contains('active'))switchDepartment(el.dataset.dept);
 }));
 document.getElementById('wd-cta').addEventListener('click',e=>{
-  const k=e.currentTarget.getAttribute('href').replace('#/','');
+  const k=e.currentTarget.getAttribute('href').replace(/^\/+/,'');
   if(TM[k]){e.preventDefault();switchDepartment(k)}
 });
 }

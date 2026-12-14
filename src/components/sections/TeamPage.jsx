@@ -3,12 +3,12 @@ export default function TeamPage() {
     <>
 <section id="team">
 <div className="team-top">
-  <a className="back mono" href="#/teams">← All teams</a>
+  <a className="back mono" href="/teams">← All teams</a>
   <div className="mini-switch" id="team-mini-switch">
-    <a href="#/software" data-dept="software">01 Software</a>
-    <a href="#/mechanical" data-dept="mechanical">02 Mechanical</a>
-    <a href="#/electrical" data-dept="electrical">03 Electrical</a>
-    <a href="#/research" data-dept="research">04 Research</a>
+    <a href="/software" data-dept="software">01 Software</a>
+    <a href="/mechanical" data-dept="mechanical">02 Mechanical</a>
+    <a href="/electrical" data-dept="electrical">03 Electrical</a>
+    <a href="/research" data-dept="research">04 Research</a>
   </div>
 </div>
 <div className="mono" id="tk"></div><h2 className="t" id="tt" aria-live="polite" style={{"font":"500 clamp(40px,6vw,76px)/1 var(--sans)","letterSpacing":"-.05em","margin":"16px 0 56px"}}>Team</h2>
