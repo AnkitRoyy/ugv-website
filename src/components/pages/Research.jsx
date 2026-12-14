@@ -1,0 +1,20 @@
+import { RS } from '../../data/research';
+
+export default function Research() {
+  return (
+    <section id="papers" className="site-page">
+<div className="page-head"><div className="mono">Research</div><h1>Ideas worth testing</h1></div>
+      <div className="rs-list">
+        {RS.map((r, i) => (
+          <article className="rs-card" key={r.id}>
+            <div className="rs-viz"><canvas aria-hidden="true" /><span className="rs-hint mono">{['Move to scan', 'Move the target', 'Move the vehicle', 'Move the goal'][i % 4]}</span></div>
+            <div className="rs-top"><span className="tag">{r.tag}</span><span className="mono">Paper {String(i + 1).padStart(2, '0')}</span></div>
+            <h3>{r.title}</h3><p>{r.summary}</p>
+            <div className="rs-peek"><div><p>{r.body[0]}</p></div></div>
+            <div className="rs-act"><button type="button" className="rs-more" aria-expanded="false"><span>Quick read</span><i>+</i></button><a className="rs-btn" href={r.link} target="_blank" rel="noopener noreferrer">Full abstract <i>↗</i></a></div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
