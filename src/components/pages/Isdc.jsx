@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { navigate } from '../../engines/router';
+import sprosLogo from '../../assets/isdc_page/spros-logo.png';
 
 const VALKYRIE_SYSTEMS = {
   mechanical: {
@@ -290,7 +291,7 @@ export default function Isdc() {
     <section id="isdc" className="site-page solo">
 <a className="solo-back mono" href="/">← Home</a>
  <section className="spros-about" aria-labelledby="spros-title">
-  <img src="https://ugvdtu.in/static/media/spros-logo.bac61dbeadc4492bcb44.png" alt="Space Robotics Society logo" />
+  <img src={sprosLogo} alt="Space Robotics Society logo" />
   <div className="spros-about-copy">
    <div className="mono">ABOUT SPoRS</div>
    <h2 id="spros-title">Space Robotics Society</h2>
